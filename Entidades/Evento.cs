@@ -8,7 +8,12 @@ public class Evento
 	public int HoraInicio { get; set; }
 	public int HoraFin { get; set; }
 
-    public Evento()
+    public Evento(int id, int asistentes, DateTime fecha, int horaInicio, int horaFin)
 	{
+		Id = id;
+		CantidadAsistentes = asistentes;
+		Fecha = fecha;
+		HoraInicio = horaInicio;
+		HoraFin = horaFin;
 	}
 }

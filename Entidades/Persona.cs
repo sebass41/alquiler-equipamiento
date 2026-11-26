@@ -8,7 +8,12 @@ public abstract class Persona
     public string Email { get; set; }
 	public string Telefono { get; set; }
 
-    public Persona()
+    public Persona(int id, string nombre, string apellido, string email, string telefono)
 	{
+		Id = id;
+		Nombre = nombre;
+		Apellido = apellido;
+		Email = email;
+		Telefono = telefono;
 	}
 }

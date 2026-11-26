@@ -6,10 +6,16 @@ public class Pedido
 	public string MetodoEntrega { get; set; }
 	public string Comentarios { get; set; }
 	public int Puntuacion { get; set; }
-	public Date FechaInicio { get; set; }
-	public Date FechaFin { get; set; }
+	public DateTime FechaInicio { get; set; }
+	public DateTime FechaFin { get; set; }
 
-    public Pedido()
+    public Pedido(int id, string metodoEntrega, string comentarios, int puntuacion, DateTime fechaInicio, DateTime fechaFin)
 	{
+		Id = id;
+        MetodoEntrega = metodoEntrega;
+		Comentarios = comentarios;
+		Puntuacion = puntuacion;
+		FechaInicio = fechaInicio;
+		FechaFin = fechaFin;
 	}
 }
