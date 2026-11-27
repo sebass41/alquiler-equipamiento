@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="Entidades/Entidades.csproj" Id="164a3358-f9ac-48c6-b308-914ffe5627c6" />
-  <Project Path="Guid/WinFormsApp1.csproj" />
+  <Project Path="Guid/Guid.csproj" />
   <Project Path="Persistencia/Persistencia.csproj" />
 </Solution>
