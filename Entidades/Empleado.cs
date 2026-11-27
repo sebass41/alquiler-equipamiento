@@ -8,10 +8,7 @@ namespace Entidades
     {
         public required string Password { get; set; }
 
-        public Empleado(string password)
-        {
-            Password = password;
-        }
+
         public string ConsultarDatos()
         {
             return "";
