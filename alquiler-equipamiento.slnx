@@ -7,4 +7,5 @@
   <Project Path="Gestores/Gestores.csproj" Id="bcc52212-fc1c-4f4b-a583-ecf2fc72b440" />
   <Project Path="Guid/Guid.csproj" />
   <Project Path="Persistencia/Persistencia.csproj" />
+  <Project Path="Test/Test.csproj" Id="6c148ea5-7ffe-4508-82a7-184cf418cff5" />
 </Solution>

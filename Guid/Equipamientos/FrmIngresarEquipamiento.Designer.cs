@@ -79,7 +79,7 @@
             txtProveedor.Size = new Size(61, 15);
             txtProveedor.TabIndex = 18;
             txtProveedor.Text = "Proveedor";
-            txtProveedor.Click += label3_Click;
+            //txtProveedor.Click += label3_Click;
             // 
             // label2
             // 

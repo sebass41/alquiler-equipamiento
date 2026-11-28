@@ -6,7 +6,10 @@ namespace Entidades.Enums
 {
     public enum TipoCliente
     {
-        Personal = 1,
-        Empresa
+        PERSONAL = 1,
+        EMPRESA,
+        ORGANIZACION,
+        INSTITUCION,
+        GOBIERNO
     }
 }

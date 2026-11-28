@@ -1,5 +1,20 @@
-.vs/ 
-bin/ 
-obj/ 
-*.user 
-*.suo 
+.vs/
+bin/
+obj/
+
+*.user
+*.suo
+
+# SQL Server Database Project
+*.dbmdl
+*.jfm
+
+# Visual Studio
+*.cache
+*.pdb
+
+# Publicaciones
+publish/
+
+# Rider/ReSharper (por si acaso)
+_ReSharper*/

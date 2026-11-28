@@ -3,7 +3,7 @@ using Entidades;
 
 namespace Gestores
 {
-    internal class GestorCliente
+    public class GestorCliente
     {
         IClientePersistencia? _persistenciaClientes;
 
@@ -20,6 +20,11 @@ namespace Gestores
             }
 
             return _persistenciaClientes.AgregarCliente(cliente);
+        }
+
+        public List<Cliente> ObtenerClientes()
+        {
+            return _persistenciaClientes.ObtenerClientes();
         }
     }
 }

@@ -7,7 +7,7 @@ namespace Entidades
 {
     public class Cliente : Persona
     {
-        public int NroTarjeta { get; set; }
+        public long NroTarjeta { get; set; }
         public TipoCliente TipoCliente { get; set; }
     }
 }
