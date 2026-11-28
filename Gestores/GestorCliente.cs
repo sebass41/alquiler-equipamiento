@@ -14,6 +14,7 @@ namespace Gestores
 
         public int AgregarCliente(Cliente cliente)
         {
+
             if(cliente.NroTarjeta != 0 && 
                 cliente.NroTarjeta.ToString().Length != 16
                )
@@ -28,9 +29,19 @@ namespace Gestores
             return _persistenciaClientes.AgregarCliente(cliente);
         }
 
+        public bool ModificarCliente(Cliente cliente)
+        {
+            return _persistenciaClientes.ModificarCliente(cliente);
+        }
+
         public List<Cliente> ObtenerClientes()
         {
             return _persistenciaClientes.ObtenerClientes();
+        }
+
+        public Cliente ObtenerCliente(int idCliente)
+        {
+            return _persistenciaClientes.ObtenerCliente(idCliente);
         }
     }
 }

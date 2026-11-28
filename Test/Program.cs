@@ -27,19 +27,21 @@ namespace ConsolaPruebas
             {
 
                 GestorCliente gestor = new();
-                List<Cliente> clientes = gestor.ObtenerClientes();
-                Cliente cliente = new Cliente
-                {
-                    Nombre = "Sebastian",
-                    Apellido = "Perez",
-                    Email = "sebastian2@email.com",
-                    Telefono = "099123457",
-                    TipoCliente = TipoCliente.PERSONAL
-                };
+                Cliente cliente = gestor.ObtenerCliente(12);
+                //List<Cliente> clientes = gestor.ObtenerClientes();
+                //Cliente cliente = new Cliente
+                //{
+                //    Id = 12,
+                //    Nombre = "Enrikee",
+                //    Apellido = "Perez",
+                //    Email = "sebastian2@email.com",
+                //    Telefono = "099123457",
+                //    TipoCliente = TipoCliente.PERSONAL
+                //};
 
-                int idGenerado = gestor.AgregarCliente(cliente);
+                //bool idGenerado = gestor.ModificarCliente(cliente);
 
-                Console.WriteLine($"Cliente agregado correctamente. ID: {idGenerado}");
+                Console.WriteLine($"Cliente agregado correctamente. Nombre: {cliente.Nombre}");
             }
             catch (Exception ex)
             {
