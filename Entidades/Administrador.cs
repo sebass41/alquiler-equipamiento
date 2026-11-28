@@ -6,9 +6,10 @@ namespace Entidades
 {
     internal class Administrador : Empleado
     {
-    }
-    public string EmitirFactura()
+
+        public string EmitirFactura()
         {
             return "";
         }
     }
+}

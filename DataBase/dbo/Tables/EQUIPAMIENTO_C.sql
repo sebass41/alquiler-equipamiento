@@ -1,0 +1,5 @@
+﻿CREATE TABLE [dbo].[EQUIPAMIENTO_C]
+(
+	Id_equipamiento_C INTEGER PRIMARY KEY
+		REFERENCES EQUIPAMIENTO(Id_equipamiento)
+)

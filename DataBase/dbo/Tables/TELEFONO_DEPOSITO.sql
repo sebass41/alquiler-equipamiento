@@ -1,0 +1,8 @@
+﻿CREATE TABLE [dbo].[TELEFONO_DEPOSITO]
+(
+	Id_deposito INTEGER NOT NULL
+		REFERENCES DEPOSITO(Id_deposito),
+	Telefono VARCHAR(9) UNIQUE NOT NULL,
+
+	PRIMARY KEY(Id_deposito, Telefono)
+)

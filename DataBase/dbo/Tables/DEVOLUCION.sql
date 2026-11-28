@@ -1,0 +1,12 @@
+﻿CREATE TABLE [dbo].[DEVOLUCION]
+(
+	Id_devolucion INTEGER PRIMARY KEY IDENTITY(1,1),
+	Id_pedido INTEGER NOT NULL
+		REFERENCES PEDIDO(Id_pedido),
+	Metodo_entrega VARCHAR(10) NOT NULL
+		CHECK(Metodo_entrega IN('LOCAL',
+								'DOMICILIO',
+								'EVENTO')),
+	Fecha DATE NOT NULL,
+	HORA TIME NOT NULL
+)

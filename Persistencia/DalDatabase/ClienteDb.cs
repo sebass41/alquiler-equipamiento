@@ -8,11 +8,11 @@ namespace Persistencia.DalDatabase
     {
         public int AgregarCliente(Cliente cliente)
         {
-            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+       /*     SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
             try
             {
                 connection.Open();
-                string query = "INSERT INTO Usuario (Name, Email, Password) VALUES (@Name, @Email, @Password)";
+                string query = "INSERT INTO Cliente (Name, Email, Password) VALUES (@Name, @Email, @Password)";
                 SqlCommand command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@Name", usuario.Nombre);
                 command.Parameters.AddWithValue("@Email", usuario.Email);
@@ -38,6 +38,30 @@ namespace Persistencia.DalDatabase
         }
         public bool ModificarCliente(Cliente cliente)
         {
+       /*     SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            try
+            {
+                connection.Open();
+                string query = "UPDATE Cliente SET Name = @Name, Email = @Email, Password = @Password WHERE Id = @Id";
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@Name", usuario.Nombre);
+                command.Parameters.AddWithValue("@Email", usuario.Email);
+                command.Parameters.AddWithValue("@Password", usuario.Password);
+                command.Parameters.AddWithValue("@Id", usuario.Id);
+                command.ExecuteNonQuery();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
+        */  
             throw new NotImplementedException();
         }
         public bool EliminarCliente(int id)
@@ -49,6 +73,11 @@ namespace Persistencia.DalDatabase
             throw new NotImplementedException();
         }
         public List<Cliente> ObtenerClientes()
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool ModificarCliente(Cliente cliente)
         {
             throw new NotImplementedException();
         }

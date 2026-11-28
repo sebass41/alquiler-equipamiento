@@ -1,0 +1,16 @@
+﻿CREATE TABLE [dbo].[SOLICITUD]
+(
+	Id_solicitud INTEGER PRIMARY KEY IDENTITY(1,1),
+	Id_cliente INTEGER NOT NULL
+		REFERENCES CLIENTE(Id_cliente),
+	Id_evento INTEGER NOT NULL
+		REFERENCES EVENTO(Id_evento),
+	Fecha DATE NOT NULL,
+	Estado VARCHAR(10) NOT NULL
+		CHECK(Estado IN('PENDIENTE',
+						'APROBADA',
+						'RECHAZADA',
+						'CANCELADA',
+						'FINALIZADA')),
+	Detalle VARCHAR(255)
+)

@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[DEPOSITO]
+(
+	Id_deposito INTEGER PRIMARY KEY IDENTITY(1,1),
+	Id_direccion INTEGER NOT NULL
+		REFERENCES DIRECCION(Id_direccion),
+	Descripcion TEXT
+)

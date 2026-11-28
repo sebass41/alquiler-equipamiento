@@ -1,0 +1,9 @@
+﻿CREATE TABLE [dbo].[MODELO_CARACTERISTICA]
+(
+	Id_modelo INTEGER NOT NULL
+		REFERENCES MODELO(Id_modelo),
+	Id_caracteristica INTEGER NOT NULL
+		REFERENCES CARACTERISTICA(Id_caracteristica),
+	Valor VARCHAR(20) NOT NULL,
+	Unidad_medida VARCHAR(20)
+)
