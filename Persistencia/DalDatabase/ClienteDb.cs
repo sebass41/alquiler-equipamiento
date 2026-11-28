@@ -24,9 +24,7 @@ namespace Persistencia.DalDatabase
                 command.Parameters.AddWithValue("@id_tipoCliente", cliente.TipoCliente);
                 command.ExecuteNonQuery();
 
-                command.CommandText = "SELECT MAX(Id) FROM Cliente";
-                int clienteId = Convert.ToInt32(command.ExecuteScalar());
-                return clienteId;
+                return cliente.Id;
             }
             catch (Exception ex)
             {
