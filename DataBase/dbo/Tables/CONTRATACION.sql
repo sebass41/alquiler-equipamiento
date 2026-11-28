@@ -1,0 +1,9 @@
+﻿CREATE TABLE [dbo].[CONTRATACION]
+(
+	Id_contratacion INTEGER PRIMARY KEY IDENTITY(1,1),
+	Id_cliente INTEGER 
+		REFERENCES CLIENTE(Id_cliente),
+	Puntacion INTEGER,
+	Monto MONEY NOT NULL,
+	Comentario TEXT
+)

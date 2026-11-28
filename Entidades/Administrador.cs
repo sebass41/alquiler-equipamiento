@@ -2,15 +2,14 @@
 using System.Collections.Generic;
 using System.Text;
 
-/*namespace Entidades
+namespace Entidades
 {
     internal class Administrador : Empleado
     {
-    }
-    public string EmitirFactura()
+
+        public string EmitirFactura()
         {
             return "";
         }
     }
 }
-*/

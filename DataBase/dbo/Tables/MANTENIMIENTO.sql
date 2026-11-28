@@ -1,0 +1,8 @@
+﻿CREATE TABLE [dbo].[MANTENIMIENTO]
+(
+	Id_mantenimiento INTEGER PRIMARY KEY IDENTITY(1,1),
+	Id_equipamiento INTEGER 
+		REFERENCES EQUIPAMIENTO(Id_equipamiento),
+	Fecha DATE NOT NULL,
+	Motivo VARCHAR(255) NOT NULL
+)
