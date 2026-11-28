@@ -2,7 +2,7 @@
 
 namespace Persistencia.Interfaces
 {
-    internal interface IClientePersistencia
+    public interface IClientePersistencia
     {
         public int AgregarCliente(Cliente cliente);
         public bool ModificarCliente(Cliente cliente);

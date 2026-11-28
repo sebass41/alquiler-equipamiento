@@ -4,6 +4,7 @@
     <Deploy />
   </Project>
   <Project Path="Entidades/Entidades.csproj" Id="164a3358-f9ac-48c6-b308-914ffe5627c6" />
+  <Project Path="Gestores/Gestores.csproj" Id="bcc52212-fc1c-4f4b-a583-ecf2fc72b440" />
   <Project Path="Guid/Guid.csproj" />
   <Project Path="Persistencia/Persistencia.csproj" />
 </Solution>

@@ -4,25 +4,28 @@ using Persistencia.Interfaces;
 
 namespace Persistencia.DalDatabase
 {
-    internal class ClienteDb : IClientePersistencia
+    public class ClienteDb : IClientePersistencia
     {
         public int AgregarCliente(Cliente cliente)
         {
-       /*     SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
             try
             {
                 connection.Open();
-                string query = "INSERT INTO Cliente (Name, Email, Password) VALUES (@Name, @Email, @Password)";
+                string query = "INSERT INTO Cliente (Nombre, Apellido, Telefono, Email, NroTarjeta, id_tipoCliente) " +
+                    "VALUES (@Nombre, @Apellido, @Telefono, @Email, @NroTarjeta, @id_tipoCliente)";
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Name", usuario.Nombre);
-                command.Parameters.AddWithValue("@Email", usuario.Email);
-                command.Parameters.AddWithValue("@Password", usuario.Password);
+                command.Parameters.AddWithValue("@Nombre", cliente.Nombre);
+                command.Parameters.AddWithValue("@Apellido", cliente.Apellido);
+                command.Parameters.AddWithValue("@Telefono", cliente.Telefono);
+                command.Parameters.AddWithValue("@Email", cliente.Email);
+                command.Parameters.AddWithValue("@NroTarjeta", cliente.NroTarjeta);
+                command.Parameters.AddWithValue("@id_tipoCliente", cliente.TipoCliente);
                 command.ExecuteNonQuery();
-                //Retornar el ID del usuario creado.
-                //Para ello, se puede ejecutar una consulta adicional para obtener el ID del último registro insertado.
-                command.CommandText = "SELECT MAX(Id) FROM Usuario";
-                int usuarioId = Convert.ToInt32(command.ExecuteScalar());
-                return usuarioId;
+
+                command.CommandText = "SELECT MAX(Id) FROM Cliente";
+                int clienteId = Convert.ToInt32(command.ExecuteScalar());
+                return clienteId;
             }
             catch (Exception ex)
             {
@@ -38,30 +41,6 @@ namespace Persistencia.DalDatabase
         }
         public bool ModificarCliente(Cliente cliente)
         {
-       /*     SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
-            try
-            {
-                connection.Open();
-                string query = "UPDATE Cliente SET Name = @Name, Email = @Email, Password = @Password WHERE Id = @Id";
-                SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Name", usuario.Nombre);
-                command.Parameters.AddWithValue("@Email", usuario.Email);
-                command.Parameters.AddWithValue("@Password", usuario.Password);
-                command.Parameters.AddWithValue("@Id", usuario.Id);
-                command.ExecuteNonQuery();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al actualizar el usuario: {ex.Message}");
-                return false;
-            }
-            finally
-            {
-                if (connection.State == System.Data.ConnectionState.Open)
-                    connection.Close();
-            }
-        */  
             throw new NotImplementedException();
         }
         public bool EliminarCliente(int id)
@@ -73,11 +52,6 @@ namespace Persistencia.DalDatabase
             throw new NotImplementedException();
         }
         public List<Cliente> ObtenerClientes()
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool ModificarCliente(Cliente cliente)
         {
             throw new NotImplementedException();
         }

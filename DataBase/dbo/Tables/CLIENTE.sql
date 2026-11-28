@@ -6,5 +6,5 @@
 	Apellido VARCHAR(50) NOT NULL,
 	Telefono VARCHAR(9) NOT NULL,
 	Email VARCHAR(100) UNIQUE NOT NULL,
-	NroTarjeta NUMERIC(16) UNIQUE
+	NroTarjeta NUMERIC(16)
 )
