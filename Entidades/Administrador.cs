@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Entidades
+/*namespace Entidades
 {
     internal class Administrador : Empleado
     {
@@ -12,3 +12,5 @@ namespace Entidades
             return "";
         }
     }
+}
+*/
