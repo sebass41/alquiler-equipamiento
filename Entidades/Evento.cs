@@ -1,19 +1,22 @@
 ﻿using System;
 
-public class Evento
+namespace Entidades
 {
-	public int Id { get; set; }
-	public int CantidadAsistentes { get; set; }
-	public DateTime Fecha { get; set; }
-	public int HoraInicio { get; set; }
-	public int HoraFin { get; set; }
-
-    public Evento(int id, int asistentes, DateTime fecha, int horaInicio, int horaFin)
+	public class Evento
 	{
-		Id = id;
-		CantidadAsistentes = asistentes;
-		Fecha = fecha;
-		HoraInicio = horaInicio;
-		HoraFin = horaFin;
-	}
+		public int Id { get; set; }
+		public int CantidadAsistentes { get; set; }
+		public DateTime Fecha { get; set; }
+		public int HoraInicio { get; set; }
+		public int HoraFin { get; set; }
+
+		public Evento(int id, int asistentes, DateTime fecha, int horaInicio, int horaFin)
+		{
+			Id = id;
+			CantidadAsistentes = asistentes;
+			Fecha = fecha;
+			HoraInicio = horaInicio;
+			HoraFin = horaFin;
+		}
+	} 
 }

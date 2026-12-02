@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Entidades
 {
-    internal class Administrador : Empleado
+    public class Administrador : Empleado
     {
 
         public string EmitirFactura()

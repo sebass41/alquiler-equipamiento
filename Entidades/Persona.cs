@@ -2,7 +2,6 @@
 
 namespace Entidades
 {
-
 	public abstract class Persona
 	{
 		public int Id { get; set; }
