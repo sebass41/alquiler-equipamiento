@@ -1,5 +1,8 @@
 ﻿CREATE TABLE [dbo].[EQUIPAMIENTO_C]
 (
 	Id_equipamiento_C INTEGER PRIMARY KEY
-		REFERENCES EQUIPAMIENTO(Id_equipamiento)
+		REFERENCES EQUIPAMIENTO(Id_equipamiento),
+	Stock INTEGER NOT NULL
+		CHECK(Stock >= 0)
+
 )

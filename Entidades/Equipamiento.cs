@@ -1,16 +1,13 @@
-﻿using System;
+﻿using Entidades.Enums;
+using System;
 namespace Entidades {
 
-	public class Equipamiento
+	public abstract class Equipamiento
 	{
 		public int Id { get; set; }
 		public string Nombre { get; set; }
+		public TipoEquipamiento Tipo { get; set; }
 
-		public Equipamiento(int id, string nombre)
-		{
-			Id = id;
-			Nombre = nombre;
-		}
 
 		public string VerEstado()
 		{
