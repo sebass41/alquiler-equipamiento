@@ -1,0 +1,10 @@
+﻿INSERT INTO MARCA (Nombre) VALUES
+('SHURE'),
+('SENNHEISER'),
+('JBL'),
+('YAMAHA'),
+('EPSON'),
+('SAMSUNG'),
+('PHILIPS'),
+('BEHRINGER'),
+('CANON');

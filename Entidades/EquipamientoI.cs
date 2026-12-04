@@ -4,8 +4,8 @@ using System.Text;
 
 namespace Entidades
 {
-    internal class EquipamientoI : Equipamiento
+    public class EquipamientoI : Equipamiento
     {
-        public string Modelo { get; set; }
+        public int Modelo { get; set; }
     }
 }

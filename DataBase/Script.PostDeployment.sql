@@ -12,3 +12,7 @@ Plantilla de script posterior a la implementación
 :r .\Scripts\TipoEquipamiento.sql
 :r .\Scripts\TipoEvento.sql
 :r .\Scripts\TipoUsuario.sql
+
+:r .\Scripts\Proveedor.sql
+:r .\Scripts\Marca.sql
+:r .\Scripts\Caracteristica.sql

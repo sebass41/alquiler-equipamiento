@@ -101,5 +101,8 @@
     <None Include="Scripts\TipoEvento.sql" />
     <None Include="Scripts\TipoEquipamiento.sql" />
     <PostDeploy Include="Script.PostDeployment.sql" />
+    <None Include="Scripts\Proveedor.sql" />
+    <None Include="Scripts\Marca.sql" />
+    <None Include="Scripts\Caracteristica.sql" />
   </ItemGroup>
 </Project>
