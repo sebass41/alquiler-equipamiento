@@ -18,3 +18,4 @@ publish/
 
 # Rider/ReSharper (por si acaso)
 _ReSharper*/
+appsettings.dev.json
