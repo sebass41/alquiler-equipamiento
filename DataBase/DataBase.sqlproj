@@ -97,8 +97,9 @@
     <Build Include="dbo\Tables\PAGO.sql" />
   </ItemGroup>
   <ItemGroup>
-    <PostDeploy Include="Scripts\TipoUsuario.sql" />
+    <None Include="Scripts\TipoUsuario.sql" />
     <None Include="Scripts\TipoEvento.sql" />
     <None Include="Scripts\TipoEquipamiento.sql" />
+    <PostDeploy Include="Script.PostDeployment.sql" />
   </ItemGroup>
 </Project>
