@@ -2,7 +2,7 @@
 
 namespace Persistencia.Interfaces
 {
-    public interface IEquipamientoPersistencia
+    public interface IEquipamientoIPersistencia
     {
         List<Entidades.Equipamiento> ObtenerEquipamientos();
         Entidades.Equipamiento ObtenerEquipamiento(int idEquipamiento);

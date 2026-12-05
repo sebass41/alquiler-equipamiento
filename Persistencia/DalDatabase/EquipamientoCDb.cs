@@ -1,9 +1,10 @@
 ﻿using Persistencia.Interfaces;
 using Entidades;
+using Microsoft.Data.SqlClient;
 
 namespace Persistencia.DalDatabase
 {
-    internal class EquipamientoCDb : IEquipamientoPersistencia
+    public class EquipamientoCDb : IEquipamientoCPersistencia
     {
         public List<Equipamiento> ObtenerEquipamientos()
         {

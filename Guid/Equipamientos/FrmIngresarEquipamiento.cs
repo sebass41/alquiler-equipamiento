@@ -17,6 +17,7 @@ namespace Guid.Equipamientos
 
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
+            string tipoEquipamiento = BoxTipoEquipamiento.Text;
             string proveedor = txtProveedor.Text;
             string estado = txtEstado.Text;
         }

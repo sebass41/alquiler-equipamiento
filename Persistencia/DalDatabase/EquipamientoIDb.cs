@@ -4,7 +4,7 @@ using Persistencia.Interfaces;
 
 namespace Persistencia.DalDatabase
 {
-    public class EquipamientoIDb : IEquipamientoPersistencia
+    public class EquipamientoIDb : IEquipamientoIPersistencia
     {
         public List<Equipamiento> ObtenerEquipamientos()
         {

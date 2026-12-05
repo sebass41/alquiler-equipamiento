@@ -3,7 +3,7 @@
 	Id_caracteristica INTEGER NOT NULL
 		REFERENCES CARACTERISTICA(Id_caracteristica),
 	Id_equipamiento_C INTEGER NOT NULL
-		REFERENCES EQUIPAMIENTO_C(Id_equipamiento_c),
+		REFERENCES EQUIPAMIENTO_C(Id_equipamiento_C),
 	Valor VARCHAR(20) NOT NULL,
 	Unidad_medida VARCHAR(20)
 )

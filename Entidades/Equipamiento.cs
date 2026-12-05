@@ -7,7 +7,7 @@ namespace Entidades {
 		public int Id { get; set; }
 		public int Proveedor { get; set; }
 		public TipoEquipamiento Tipo { get; set; }
-		public string Estado { get; set; }
+		public required string Estado { get; set; }
 
 
         public string VerEstado()
