@@ -18,18 +18,26 @@ namespace Persistencia.DalDatabase
         {
             if (equipamiento is not EquipamientoI individual)
                 return 0;
-
-            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
-
             try
             {
+                SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            
                 connection.Open();
 
-                string query = "INSERT INTO";
+                const string query = @"INSERT INTO Equipamiento (Tipo, Proveedor, Estado)
+                               OUTPUT INSERTED.Id
+                               VALUES (@Tipo, @Proveedor, @Estado)";
+                using SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@Tipo", (int)individual.Tipo);
+                command.Parameters.AddWithValue("@Proveedor", individual.Proveedor);
+                command.Parameters.AddWithValue("@Estado", individual.Estado);
+
+                return (int)command.ExecuteScalar();
             }
             catch (Exception ex)
             {
-
+                Console.WriteLine($"Error al agregar el equipamiento: {ex.Message}");
+                throw;
             }
         }
         public bool ModificarEquipamiento(Equipamiento equipamiento)

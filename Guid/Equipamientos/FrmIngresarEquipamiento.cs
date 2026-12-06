@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Entidades.Enums;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,6 +18,8 @@ namespace Guid.Equipamientos
 
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
+            if (BoxTipoEquipamiento.SelectedItem is not TipoEquipamiento tipo)
+                throw new ArgumentException("Debe seleccionar un tipo");
             string tipoEquipamiento = BoxTipoEquipamiento.Text;
             string proveedor = txtProveedor.Text;
             string estado = txtEstado.Text;
