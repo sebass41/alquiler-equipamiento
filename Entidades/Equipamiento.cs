@@ -1,7 +1,7 @@
 ﻿using Entidades.Enums;
 using System;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-namespace Entidades {
+namespace Entidades;
 
 	public class Equipamiento
 	{
@@ -30,4 +30,3 @@ namespace Entidades {
 			return "";
 		}
 	}
-}

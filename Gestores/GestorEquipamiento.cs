@@ -34,11 +34,19 @@ namespace Gestores
             Equipamiento equipamiento = new(tipo, proveedor, estado);
             if (!equipamiento.IsValid())
                 throw new ArgumentException("Los datos del usuario no son válidos.");
-            //Ingresar equipamiento y devolverlo
-            equipamiento.Id = _persistenciaEquipamientoC?.AgregarEquipamiento(equipamiento) ?? 0;
+          
+            equipamiento.Id = _persistenciaEquipamientosC?.AgregarEquipamiento(equipamiento) ?? 0;
             return equipamiento;
-            
-
+        }
+        public List<Entidades.Equipamiento> ObtenerEquipamientos()
+        {
+            return _persistenciaEquipamientosC.ObtenerEquipamientos();
+            return _persistenciaEquipamientosI.ObtenerEquipamientos();
+        }
+        public Equipamiento ObtenerEquipamiento(int idEquipamientoC)
+        {
+            return _persistenciaEquipamientosC.ObtenerEquipamiento(idEquipamientoC);
+            return _persistenciaEquipamientosI.ObtenerEquipamiento(idEquipamientoC);
         }
     }
 }
