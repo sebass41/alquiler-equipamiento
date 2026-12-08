@@ -4,7 +4,7 @@ using Persistencia.Interfaces;
 
 namespace Persistencia.DalDatabase
 {
-    public class EquipamientoIDb : IEquipamientoPersistencia
+    public class EquipamientoIDb : IEquipamientoIPersistencia
     {
         public List<Equipamiento> ObtenerEquipamientos()
         {
@@ -18,11 +18,10 @@ namespace Persistencia.DalDatabase
         {
             if (equipamiento is not EquipamientoI individual)
                 return 0;
-
-            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
-
             try
             {
+                SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            
                 connection.Open();
 
                 string query = "INSERT INTO EQUIPAMIENTO (id_TipoEquipamiento, Id_proveedor, Estado) " +

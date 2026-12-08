@@ -30,12 +30,12 @@
         {
             BtnCancelar = new Button();
             BtnGuardar = new Button();
-            comboBox1 = new ComboBox();
-            textBox4 = new TextBox();
+            BoxTipoEquipamiento = new ComboBox();
+            textProveedor = new TextBox();
             txtProveedor = new Label();
             label2 = new Label();
             txtEstado = new Label();
-            textBox3 = new TextBox();
+            textEstado = new TextBox();
             SuspendLayout();
             // 
             // BtnCancelar
@@ -56,20 +56,20 @@
             BtnGuardar.Text = "Guardar";
             BtnGuardar.UseVisualStyleBackColor = true;
             // 
-            // comboBox1
+            // BoxTipoEquipamiento
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(165, 37);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(197, 23);
-            comboBox1.TabIndex = 28;
+            BoxTipoEquipamiento.FormattingEnabled = true;
+            BoxTipoEquipamiento.Location = new Point(165, 37);
+            BoxTipoEquipamiento.Name = "BoxTipoEquipamiento";
+            BoxTipoEquipamiento.Size = new Size(197, 23);
+            BoxTipoEquipamiento.TabIndex = 28;
             // 
-            // textBox4
+            // textProveedor
             // 
-            textBox4.Location = new Point(165, 78);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(197, 23);
-            textBox4.TabIndex = 23;
+            textProveedor.Location = new Point(165, 78);
+            textProveedor.Name = "textProveedor";
+            textProveedor.Size = new Size(197, 23);
+            textProveedor.TabIndex = 23;
             // 
             // txtProveedor
             // 
@@ -79,7 +79,6 @@
             txtProveedor.Size = new Size(61, 15);
             txtProveedor.TabIndex = 18;
             txtProveedor.Text = "Proveedor";
-            //txtProveedor.Click += label3_Click;
             // 
             // label2
             // 
@@ -99,12 +98,12 @@
             txtEstado.TabIndex = 19;
             txtEstado.Text = "Estado";
             // 
-            // textBox3
+            // textEstado
             // 
-            textBox3.Location = new Point(165, 126);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(197, 23);
-            textBox3.TabIndex = 24;
+            textEstado.Location = new Point(165, 126);
+            textEstado.Name = "textEstado";
+            textEstado.Size = new Size(197, 23);
+            textEstado.TabIndex = 24;
             // 
             // FrmIngresarEquipamiento
             // 
@@ -113,9 +112,9 @@
             ClientSize = new Size(406, 242);
             Controls.Add(BtnCancelar);
             Controls.Add(BtnGuardar);
-            Controls.Add(comboBox1);
-            Controls.Add(textBox3);
-            Controls.Add(textBox4);
+            Controls.Add(BoxTipoEquipamiento);
+            Controls.Add(textEstado);
+            Controls.Add(textProveedor);
             Controls.Add(txtEstado);
             Controls.Add(txtProveedor);
             Controls.Add(label2);
@@ -129,11 +128,11 @@
 
         private Button BtnCancelar;
         private Button BtnGuardar;
-        private ComboBox comboBox1;
-        private TextBox textBox4;
+        private ComboBox BoxTipoEquipamiento;
+        private TextBox textProveedor;
         private Label txtProveedor;
         private Label label2;
         private Label txtEstado;
-        private TextBox textBox3;
+        private TextBox textEstado;
     }
 }
