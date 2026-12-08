@@ -18,9 +18,9 @@ namespace Persistencia.DalDatabase
         {
             if (equipamiento is not EquipamientoI individual)
                 return 0;
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD); 
             try
             {
-                SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
             
                 connection.Open();
 

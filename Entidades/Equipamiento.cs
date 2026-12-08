@@ -12,11 +12,11 @@ namespace Entidades;
 
         public Equipamiento(TipoEquipamiento tipo, string proveedor, string estado)
         {
-			Tipo = tipo;
-			Proveedor = proveedor;
-			Estado = estado;
+            Tipo = tipo;
+            Proveedor = proveedor;
+            Estado = estado;
         }
-        public bool IsValid()
+    public bool IsValid()
         {
             if (string.IsNullOrEmpty(Proveedor))
                 throw new ArgumentException("El proveedor no puede estar vacío");

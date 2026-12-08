@@ -16,8 +16,8 @@ namespace Gestores
         
         public GestorEquipamiento()
         {
-            _persistenciaEquipamientosC = new Persistencia.DalDataBase.EquipamientoCDb();
-            _persistenciaEquipamientosI = new Persistencia.DalDataBase.EquipamientoIDb();
+            _persistenciaEquipamientosC = new Persistencia.DalDatabase.EquipamientoCDb();
+            _persistenciaEquipamientosI = new Persistencia.DalDatabase.EquipamientoIDb();
         }
         public Equipamiento AgregarEquipamiento(TipoEquipamiento tipo, string proveedor, string estado)
         {
@@ -32,7 +32,7 @@ namespace Gestores
                 throw new ArgumentException("Debe especificar un estado");
             }
             Equipamiento equipamiento = new(tipo, proveedor, estado);
-            if (!equipamiento.IsValid())
+            if (!equipamiento.IsValid()) 
                 throw new ArgumentException("Los datos del usuario no son válidos.");
           
             equipamiento.Id = _persistenciaEquipamientosC?.AgregarEquipamiento(equipamiento) ?? 0;
