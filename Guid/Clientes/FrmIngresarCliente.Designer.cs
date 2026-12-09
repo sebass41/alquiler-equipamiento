@@ -210,6 +210,7 @@
             Controls.Add(label2);
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmIngresarCliente";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Ingresar Cliente";
             ResumeLayout(false);
             PerformLayout();

@@ -33,7 +33,7 @@
             menuStrip1 = new MenuStrip();
             clientesToolStripMenuItem = new ToolStripMenuItem();
             TsmiAgregarCliente = new ToolStripMenuItem();
-            verTodosToolStripMenuItem = new ToolStripMenuItem();
+            TsmiVerTodos = new ToolStripMenuItem();
             equipamientosToolStripMenuItem = new ToolStripMenuItem();
             solicitudesToolStripMenuItem = new ToolStripMenuItem();
             eventosToolStripMenuItem = new ToolStripMenuItem();
@@ -53,7 +53,7 @@
             // 
             // clientesToolStripMenuItem
             // 
-            clientesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiAgregarCliente, verTodosToolStripMenuItem });
+            clientesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiAgregarCliente, TsmiVerTodos });
             clientesToolStripMenuItem.Image = Guid.Properties.Resources.clientes;
             clientesToolStripMenuItem.Name = "clientesToolStripMenuItem";
             clientesToolStripMenuItem.Size = new Size(95, 24);
@@ -67,12 +67,13 @@
             TsmiAgregarCliente.Text = "Nuevo";
             TsmiAgregarCliente.Click += TsmiAgregarCliente_Click;
             // 
-            // verTodosToolStripMenuItem
+            // TsmiVerTodos
             // 
-            verTodosToolStripMenuItem.Image = Guid.Properties.Resources.view_icon;
-            verTodosToolStripMenuItem.Name = "verTodosToolStripMenuItem";
-            verTodosToolStripMenuItem.Size = new Size(224, 26);
-            verTodosToolStripMenuItem.Text = "Ver Todos";
+            TsmiVerTodos.Image = Guid.Properties.Resources.view_icon;
+            TsmiVerTodos.Name = "TsmiVerTodos";
+            TsmiVerTodos.Size = new Size(224, 26);
+            TsmiVerTodos.Text = "Ver Todos";
+            TsmiVerTodos.Click += TsmiVerTodos_Click;
             // 
             // equipamientosToolStripMenuItem
             // 
@@ -116,7 +117,7 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem clientesToolStripMenuItem;
         private ToolStripMenuItem TsmiAgregarCliente;
-        private ToolStripMenuItem verTodosToolStripMenuItem;
+        private ToolStripMenuItem TsmiVerTodos;
         private ToolStripMenuItem equipamientosToolStripMenuItem;
         private ToolStripMenuItem solicitudesToolStripMenuItem;
         private ToolStripMenuItem eventosToolStripMenuItem;
