@@ -27,7 +27,7 @@ namespace Persistencia.DalDatabase
                     int Id = reader.GetInt32(0);
                     TipoEquipamiento Tipo = (TipoEquipamiento)reader.GetInt32(1);
                     int Proveedor = reader.GetInt32(2);
-                    string Estado = reader.GetString(3);
+                    EstadoEquipamiento Estado = (EstadoEquipamiento)Enum.Parse(typeof(EstadoEquipamiento), reader.GetString(3));
                     int Modelo = reader.GetInt32(4);
 
                     EquipamientoI equipamiento = new EquipamientoI(Id, Tipo, Proveedor, Estado, Modelo);
@@ -68,7 +68,7 @@ namespace Persistencia.DalDatabase
                 SqlCommand command = new SqlCommand(query, connection, transaction);
                 command.Parameters.AddWithValue("@id_tipoEquipamiento", individual.Tipo);
                 command.Parameters.AddWithValue("@id_proveedor", individual.Proveedor);
-                command.Parameters.AddWithValue("@estado", individual.Estado);
+                command.Parameters.AddWithValue("@estado", individual.Estado.ToString());
 
                 int idEquipamiento = (int)command.ExecuteScalar();
 

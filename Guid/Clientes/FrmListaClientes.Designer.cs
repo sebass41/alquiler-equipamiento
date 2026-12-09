@@ -59,7 +59,7 @@
             BtnAgregar.BackgroundImageLayout = ImageLayout.Stretch;
             BtnAgregar.Cursor = Cursors.Hand;
             BtnAgregar.FlatStyle = FlatStyle.Flat;
-            BtnAgregar.Location = new Point(689, 12);
+            BtnAgregar.Location = new Point(686, 12);
             BtnAgregar.Name = "BtnAgregar";
             BtnAgregar.Size = new Size(50, 49);
             BtnAgregar.TabIndex = 1;

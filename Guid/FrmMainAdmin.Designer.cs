@@ -35,6 +35,10 @@
             TsmiAgregarCliente = new ToolStripMenuItem();
             TsmiVerTodos = new ToolStripMenuItem();
             equipamientosToolStripMenuItem = new ToolStripMenuItem();
+            nuevoToolStripMenuItem = new ToolStripMenuItem();
+            TsmiAgregarEquipamientoI = new ToolStripMenuItem();
+            TsmiAgregarEquipamientoC = new ToolStripMenuItem();
+            verTodosToolStripMenuItem = new ToolStripMenuItem();
             solicitudesToolStripMenuItem = new ToolStripMenuItem();
             eventosToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
@@ -63,7 +67,7 @@
             // 
             TsmiAgregarCliente.Image = Guid.Properties.Resources.agregar_icon;
             TsmiAgregarCliente.Name = "TsmiAgregarCliente";
-            TsmiAgregarCliente.Size = new Size(224, 26);
+            TsmiAgregarCliente.Size = new Size(157, 26);
             TsmiAgregarCliente.Text = "Nuevo";
             TsmiAgregarCliente.Click += TsmiAgregarCliente_Click;
             // 
@@ -71,15 +75,46 @@
             // 
             TsmiVerTodos.Image = Guid.Properties.Resources.view_icon;
             TsmiVerTodos.Name = "TsmiVerTodos";
-            TsmiVerTodos.Size = new Size(224, 26);
+            TsmiVerTodos.Size = new Size(157, 26);
             TsmiVerTodos.Text = "Ver Todos";
             TsmiVerTodos.Click += TsmiVerTodos_Click;
             // 
             // equipamientosToolStripMenuItem
             // 
+            equipamientosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { nuevoToolStripMenuItem, verTodosToolStripMenuItem });
+            equipamientosToolStripMenuItem.Image = Guid.Properties.Resources.proyeccion_icon;
             equipamientosToolStripMenuItem.Name = "equipamientosToolStripMenuItem";
-            equipamientosToolStripMenuItem.Size = new Size(122, 24);
+            equipamientosToolStripMenuItem.Size = new Size(142, 24);
             equipamientosToolStripMenuItem.Text = "Equipamientos";
+            // 
+            // nuevoToolStripMenuItem
+            // 
+            nuevoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiAgregarEquipamientoI, TsmiAgregarEquipamientoC });
+            nuevoToolStripMenuItem.Image = Guid.Properties.Resources.agregar_icon;
+            nuevoToolStripMenuItem.Name = "nuevoToolStripMenuItem";
+            nuevoToolStripMenuItem.Size = new Size(224, 26);
+            nuevoToolStripMenuItem.Text = "Nuevo";
+            // 
+            // TsmiAgregarEquipamientoI
+            // 
+            TsmiAgregarEquipamientoI.Name = "TsmiAgregarEquipamientoI";
+            TsmiAgregarEquipamientoI.Size = new Size(224, 26);
+            TsmiAgregarEquipamientoI.Text = "Individual";
+            TsmiAgregarEquipamientoI.Click += TsmiAgregarEquipamientoI_Click;
+            // 
+            // TsmiAgregarEquipamientoC
+            // 
+            TsmiAgregarEquipamientoC.Name = "TsmiAgregarEquipamientoC";
+            TsmiAgregarEquipamientoC.Size = new Size(224, 26);
+            TsmiAgregarEquipamientoC.Text = "Cantidad";
+            TsmiAgregarEquipamientoC.Click += TsmiAgregarEquipamientoC_Click;
+            // 
+            // verTodosToolStripMenuItem
+            // 
+            verTodosToolStripMenuItem.Image = Guid.Properties.Resources.view_icon;
+            verTodosToolStripMenuItem.Name = "verTodosToolStripMenuItem";
+            verTodosToolStripMenuItem.Size = new Size(224, 26);
+            verTodosToolStripMenuItem.Text = "Ver Todos";
             // 
             // solicitudesToolStripMenuItem
             // 
@@ -121,5 +156,9 @@
         private ToolStripMenuItem equipamientosToolStripMenuItem;
         private ToolStripMenuItem solicitudesToolStripMenuItem;
         private ToolStripMenuItem eventosToolStripMenuItem;
+        private ToolStripMenuItem nuevoToolStripMenuItem;
+        private ToolStripMenuItem TsmiAgregarEquipamientoI;
+        private ToolStripMenuItem TsmiAgregarEquipamientoC;
+        private ToolStripMenuItem verTodosToolStripMenuItem;
     }
 }

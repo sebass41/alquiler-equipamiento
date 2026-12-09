@@ -13,19 +13,16 @@ namespace Gestores
         {
             _persistenciaEquipamientosC = new EquipamientoCDb();
         }
-        public EquipamientoC AgregarEquipamientoC(int id, TipoEquipamiento tipo, int proveedor, string estado, int stock)
+        public EquipamientoC AgregarEquipamientoC(EquipamientoC equipamiento)
         {
             //Validar datos de entrada
-            if (proveedor == 0)
+            if (equipamiento.Proveedor == 0)
             {
                 throw new ArgumentException("El proveedor no puede estar vacío");
             }
           
-            if (string.IsNullOrEmpty(estado))
-            {
-                throw new ArgumentException("Debe especificar un estado");
-            }
-            EquipamientoC equipamiento = new(id, tipo, proveedor, estado, stock);
+            equipamiento.Estado = EstadoEquipamiento.DISPONIBLE;
+
             if (!equipamiento.IsValid()) 
                 throw new ArgumentException("Los datos del equipamiento no son válidos.");
           

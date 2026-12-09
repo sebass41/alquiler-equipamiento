@@ -26,7 +26,7 @@ namespace Persistencia.DalDatabase
                     int Id = reader.GetInt32(0);
                     TipoEquipamiento Tipo = (TipoEquipamiento)reader.GetInt32(1);
                     int Proveedor = reader.GetInt32(2);
-                    string Estado = reader.GetString(3);
+                    EstadoEquipamiento Estado = (EstadoEquipamiento)Enum.Parse(typeof(EstadoEquipamiento), reader.GetString(3));
                     int Stock = reader.GetInt32(4);
 
                     EquipamientoC equipamiento = new EquipamientoC(Id, Tipo, Proveedor, Estado, Stock);

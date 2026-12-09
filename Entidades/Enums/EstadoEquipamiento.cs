@@ -6,12 +6,12 @@ namespace Entidades.Enums
 {
     public enum EstadoEquipamiento
     {
-        Disponible = 1,
-        Reservado, 
-        EnMantenimiento, 
-        EnPreparacion,
-        Alquilado,
-        FueraDeServicio
+        DISPONIBLE = 1,
+        RESERVADO, 
+        EN_MANTENIMIENTO, 
+        EN_PREPARACION,
+        ALQUILADO,
+        FUERA_DE_SERVICIO
 
     }
 }

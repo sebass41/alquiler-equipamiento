@@ -2,9 +2,6 @@
 using Entidades.Enums;
 using Persistencia.DalDatabase;
 using Persistencia.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Gestores
 {
@@ -16,19 +13,16 @@ namespace Gestores
         {
             _persistenciaEquipamientosI = new EquipamientoIDb();
         }
-        public EquipamientoI AgregarEquipamientoI(int id, TipoEquipamiento tipo, int proveedor, string estado, int modelo)
+        public EquipamientoI AgregarEquipamientoI(EquipamientoI equipamiento)
         {
             //Validar datos de entrada
-            if (proveedor == 0)
+            if (equipamiento.Proveedor == 0)
             {
                 throw new ArgumentException("El proveedor no puede estar vacío");
             }
 
-            if (string.IsNullOrEmpty(estado))
-            {
-                throw new ArgumentException("Debe especificar un estado");
-            }
-            EquipamientoI equipamiento = new(id, tipo, proveedor, estado, modelo);
+            equipamiento.Estado = EstadoEquipamiento.DISPONIBLE;
+
             if (!equipamiento.IsValid())
                 throw new ArgumentException("Los datos del usuario no son válidos.");
 

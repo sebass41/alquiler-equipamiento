@@ -1,6 +1,4 @@
 ﻿using Entidades.Enums;
-using System;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace Entidades;
 
 	public class Equipamiento
@@ -8,9 +6,9 @@ namespace Entidades;
 		public int Id { get; set; }
         public TipoEquipamiento Tipo { get; set; }
         public int Proveedor { get; set; }
-		public string Estado { get; set; }
+		public EstadoEquipamiento Estado { get; set; }
 
-        public Equipamiento(int id, TipoEquipamiento tipo, int proveedor, string estado)
+        public Equipamiento(int id, TipoEquipamiento tipo, int proveedor, EstadoEquipamiento estado)
         {
             Id = id;
             Tipo = tipo;
