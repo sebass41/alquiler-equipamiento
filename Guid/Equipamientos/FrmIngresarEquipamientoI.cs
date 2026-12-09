@@ -14,7 +14,7 @@ namespace Guid.Equipamientos
             TipoEquipamiento.CONSOLA_DE_AUDIO,
             TipoEquipamiento.PANTALLA,
             TipoEquipamiento.LUZ_LED,
-            TipoEquipamiento.SOSPORTE,
+            TipoEquipamiento.SOPORTE,
             TipoEquipamiento.CAMARA,
             TipoEquipamiento.ATRIL
         };
@@ -24,7 +24,9 @@ namespace Guid.Equipamientos
         {
             InitializeComponent();
             CargarProveedores();
+            CargarModelos();
             CboTipoEquipamiento.DataSource = tiposEquipamiento;
+
         }
 
         private void BtnGuardar_Click(object sender, EventArgs e)
@@ -34,23 +36,28 @@ namespace Guid.Equipamientos
 
             try
             {
-                int idProveedor = Convert.ToInt32(CboProveedor.SelectedValue);
+                int idProveedor = (int)CboProveedor.SelectedValue;
+                int idModelo = (int)CboModelo.SelectedValue;
 
                 EquipamientoI equipamiento = new EquipamientoI(
                     0,                  // Id (si es Identity)
                     tipo,
                     idProveedor,
-                    "Disponible",
-                    Convert.ToInt32(txtModelo.Text)
+                    EstadoEquipamiento.DISPONIBLE,
+                    idModelo
                 );
 
                 GestorEquipamientoI gestor = new GestorEquipamientoI();
 
                 gestor.AgregarEquipamientoI(equipamiento);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show($"Error al agregar el cliente: {ex.Message}");
+                this.DialogResult = DialogResult.Abort;
+                this.Close();
             }
         }
 
@@ -63,6 +70,16 @@ namespace Guid.Equipamientos
             CboProveedor.ValueMember = "Id";
         }
 
+        private void CargarModelos()
+        {
+            GestorModelo gestorModelo = new GestorModelo();
+            List<Modelo> modelos = gestorModelo.ObtenerModelos();
+            CboModelo.DataSource = modelos;
+            CboModelo.DisplayMember = "Nombre";
+            CboModelo.ValueMember = "Id";
+        }
+
+
         private void CboTipoEquipamiento_SelectedIndexChanged(object sender, EventArgs e)
         {
             ComboBox comboBox = (ComboBox)sender;
@@ -71,12 +88,10 @@ namespace Guid.Equipamientos
 
         }
 
-        private void CboProveedor_SelectedIndexChanged(object sender, EventArgs e)
+        private void BtnCancelar_Click(object sender, EventArgs e)
         {
-            if (CboProveedor.SelectedValue != null)
-            {
-                int idProveedor = Convert.ToInt32(CboProveedor.SelectedValue);
-            }
+            this.Close();
+            Application.Exit();
         }
     }
 }

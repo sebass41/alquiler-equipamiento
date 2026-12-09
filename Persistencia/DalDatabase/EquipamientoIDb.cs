@@ -54,29 +54,38 @@ namespace Persistencia.DalDatabase
         {
             if (equipamiento is not EquipamientoI individual)
                 return 0;
-            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD); 
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            connection.Open();
+            SqlTransaction transaction = connection.BeginTransaction();
             try
             {
             
-                connection.Open();
 
                 string query = "INSERT INTO EQUIPAMIENTO (id_TipoEquipamiento, Id_proveedor, Estado) " +
                                 "OUTPUT INSERTED.Id_equipamiento " + // hace que SQL Server devuelva el ID recién generado.
                                 "VALUES (@id_tipoEquipamiento, @id_proveedor, @estado)";
 
-                SqlTransaction transaction = connection.BeginTransaction();
                 SqlCommand command = new SqlCommand(query, connection, transaction);
-                command.Parameters.AddWithValue("@id_tipoEquipamiento", individual.Tipo);
+                command.Parameters.AddWithValue("@id_tipoEquipamiento", (int)individual.Tipo);
                 command.Parameters.AddWithValue("@id_proveedor", individual.Proveedor);
                 command.Parameters.AddWithValue("@estado", individual.Estado.ToString());
 
                 int idEquipamiento = (int)command.ExecuteScalar();
 
+                string queryEquipamientoI = "INSERT INTO EQUIPAMIENTO_I (Id_equipamiento_I, Id_modelo) " +
+                                      "VALUES (@id_equipamiento_I, @id_modelo)";
+
+                command = new SqlCommand(queryEquipamientoI, connection, transaction);
+                command.Parameters.AddWithValue("@id_equipamiento_I", idEquipamiento);
+                command.Parameters.AddWithValue("@id_modelo", individual.Modelo);
+
                 command.ExecuteNonQuery();
-                return 0;
+                transaction.Commit();
+                return idEquipamiento;
             }
             catch (Exception ex)
             {
+                transaction?.Rollback();
                 Console.WriteLine($"Error al guardar el equipamiento: {ex.Message}");
                 return 0;
 

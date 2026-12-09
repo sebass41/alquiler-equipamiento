@@ -19,8 +19,6 @@ namespace Entidades;
         {
             if (Proveedor == 0)
                 throw new ArgumentException("El proveedor no puede estar vacío");
-            if (string.IsNullOrEmpty(Estado))
-                throw new ArgumentException("Se debe especificar el estado");
 
             return true;
         }

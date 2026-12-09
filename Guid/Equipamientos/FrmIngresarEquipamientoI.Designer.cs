@@ -34,6 +34,8 @@
             txtProveedor = new Label();
             label2 = new Label();
             CboProveedor = new ComboBox();
+            label1 = new Label();
+            CboModelo = new ComboBox();
             SuspendLayout();
             // 
             // BtnCancelar
@@ -45,6 +47,7 @@
             BtnCancelar.TabIndex = 30;
             BtnCancelar.Text = "Cancelar";
             BtnCancelar.UseVisualStyleBackColor = true;
+            BtnCancelar.Click += BtnCancelar_Click;
             // 
             // BtnGuardar
             // 
@@ -92,13 +95,31 @@
             CboProveedor.Name = "CboProveedor";
             CboProveedor.Size = new Size(225, 28);
             CboProveedor.TabIndex = 31;
-            CboProveedor.SelectedIndexChanged += CboProveedor_SelectedIndexChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(110, 168);
+            label1.Name = "label1";
+            label1.Size = new Size(64, 20);
+            label1.TabIndex = 32;
+            label1.Text = "Modelo;";
+            // 
+            // CboModelo
+            // 
+            CboModelo.FormattingEnabled = true;
+            CboModelo.Location = new Point(189, 168);
+            CboModelo.Name = "CboModelo";
+            CboModelo.Size = new Size(225, 28);
+            CboModelo.TabIndex = 33;
             // 
             // FrmIngresarEquipamientoI
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(464, 508);
+            Controls.Add(CboModelo);
+            Controls.Add(label1);
             Controls.Add(CboProveedor);
             Controls.Add(BtnCancelar);
             Controls.Add(BtnGuardar);
@@ -120,5 +141,7 @@
         private Label txtProveedor;
         private Label label2;
         private ComboBox CboProveedor;
+        private Label label1;
+        private ComboBox CboModelo;
     }
 }

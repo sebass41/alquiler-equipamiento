@@ -15,7 +15,7 @@ namespace Entidades.Enums
         CABLE,
         EXTENSION,
         ADAPTADOR,
-        SOSPORTE,
+        SOPORTE,
         CAMARA,
         ATRIL
     }
