@@ -65,4 +65,5 @@ namespace Persistencia.DalDatabase
                 return 0;
             }
         }
+    }
 }
