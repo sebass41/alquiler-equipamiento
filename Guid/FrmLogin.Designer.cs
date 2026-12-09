@@ -28,12 +28,88 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "FrmLogin";
+            BtnLogin = new Button();
+            lblCorreo = new Label();
+            TxtEmail = new TextBox();
+            textBox1 = new TextBox();
+            lblContrasenia = new Label();
+            SuspendLayout();
+            // 
+            // BtnLogin
+            // 
+            BtnLogin.Location = new Point(350, 304);
+            BtnLogin.Name = "BtnLogin";
+            BtnLogin.Size = new Size(132, 29);
+            BtnLogin.TabIndex = 0;
+            BtnLogin.Text = "Iniciar Sesion";
+            BtnLogin.UseVisualStyleBackColor = true;
+            // 
+            // lblCorreo
+            // 
+            lblCorreo.AutoSize = true;
+            lblCorreo.BackColor = Color.Transparent;
+            lblCorreo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblCorreo.ForeColor = SystemColors.ControlLight;
+            lblCorreo.Location = new Point(379, 56);
+            lblCorreo.Name = "lblCorreo";
+            lblCorreo.Size = new Size(76, 32);
+            lblCorreo.TabIndex = 1;
+            lblCorreo.Text = "Email";
+            lblCorreo.Click += lblCorreo_Click;
+            // 
+            // TxtEmail
+            // 
+            TxtEmail.Location = new Point(326, 102);
+            TxtEmail.Name = "TxtEmail";
+            TxtEmail.Size = new Size(191, 27);
+            TxtEmail.TabIndex = 2;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(326, 231);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(191, 27);
+            textBox1.TabIndex = 3;
+            // 
+            // lblContrasenia
+            // 
+            lblContrasenia.AutoSize = true;
+            lblContrasenia.BackColor = Color.Transparent;
+            lblContrasenia.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblContrasenia.ForeColor = SystemColors.ButtonHighlight;
+            lblContrasenia.Location = new Point(350, 179);
+            lblContrasenia.Name = "lblContrasenia";
+            lblContrasenia.Size = new Size(143, 32);
+            lblContrasenia.TabIndex = 4;
+            lblContrasenia.Text = "Contraseña";
+            lblContrasenia.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // FrmLogin
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.fondo_login;
+            BackgroundImageLayout = ImageLayout.Stretch;
+            ClientSize = new Size(777, 450);
+            Controls.Add(lblContrasenia);
+            Controls.Add(textBox1);
+            Controls.Add(TxtEmail);
+            Controls.Add(lblCorreo);
+            Controls.Add(BtnLogin);
+            Name = "FrmLogin";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Iniciar Sesion";
+            Load += FrmLogin_Load;
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Button BtnLogin;
+        private Label lblCorreo;
+        private TextBox TxtEmail;
+        private TextBox textBox1;
+        private Label lblContrasenia;
     }
 }

@@ -95,6 +95,7 @@
     <Build Include="dbo\Tables\CARGO_ADICIONAL.sql" />
     <Build Include="dbo\Tables\CUOTA.sql" />
     <Build Include="dbo\Tables\PAGO.sql" />
+    <Build Include="dbo\Tables\USUARIO.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\TipoUsuario.sql" />

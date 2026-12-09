@@ -27,11 +27,12 @@ namespace Gestores
             }
             EquipamientoC equipamiento = new(id, tipo, proveedor, estado, stock);
             if (!equipamiento.IsValid()) 
-                throw new ArgumentException("Los datos del usuario no son válidos.");
+                throw new ArgumentException("Los datos del equipamiento no son válidos.");
           
             equipamiento.Id = _persistenciaEquipamientosC?.AgregarEquipamiento(equipamiento) ?? 0;
             return equipamiento;
         }
+
         public List<EquipamientoC> ObtenerEquipamientosC()
         {
             return _persistenciaEquipamientosC.ObtenerEquipamientos();
