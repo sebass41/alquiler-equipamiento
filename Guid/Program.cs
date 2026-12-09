@@ -2,6 +2,7 @@ using Guid.Clientes;
 using Microsoft.Extensions.Configuration;
 using Entidades;
 using Entidades.config;
+using Guid;
 
 namespace WinFormsApp1
 {
@@ -15,14 +16,14 @@ namespace WinFormsApp1
         {
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
-                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddJsonFile("appsettings.dev.json", optional: false, reloadOnChange: true)
                 .Build();
 
             DbConfiguration.CadenaConexion = configuration.GetConnectionString("DefaultConnection")
                 ?? throw new InvalidOperationException("Cadena de conexión no establecida");
 
             ApplicationConfiguration.Initialize();
-            Application.Run(new FrmIngresarCliente());
+            Application.Run(new FrmLogin());
         }
     }
 }

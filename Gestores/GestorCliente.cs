@@ -15,11 +15,11 @@ namespace Gestores
         public int AgregarCliente(Cliente cliente)
         {
 
-            if(cliente.NroTarjeta != 0 && 
-                cliente.NroTarjeta.ToString().Length != 16
+            if (cliente.NroTarjeta is not null &&
+                cliente.NroTarjeta.Length != 16
                )
             {
-                throw new ArgumentException("El número de tarjeta debe tener 16 dígitos.");
+                throw new ArgumentException("El número de tarjeta debe tener 16 dígitosasos.");
             }
 
             var clientes = _persistenciaClientes.ObtenerClientes();

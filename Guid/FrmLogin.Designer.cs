@@ -31,18 +31,23 @@
             BtnLogin = new Button();
             lblCorreo = new Label();
             TxtEmail = new TextBox();
-            textBox1 = new TextBox();
+            TxtContrasenia = new TextBox();
             lblContrasenia = new Label();
             SuspendLayout();
             // 
             // BtnLogin
             // 
-            BtnLogin.Location = new Point(350, 304);
+            BtnLogin.BackColor = SystemColors.HotTrack;
+            BtnLogin.Cursor = Cursors.Hand;
+            BtnLogin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            BtnLogin.ForeColor = Color.White;
+            BtnLogin.Location = new Point(321, 314);
             BtnLogin.Name = "BtnLogin";
             BtnLogin.Size = new Size(132, 29);
             BtnLogin.TabIndex = 0;
             BtnLogin.Text = "Iniciar Sesion";
-            BtnLogin.UseVisualStyleBackColor = true;
+            BtnLogin.UseVisualStyleBackColor = false;
+            BtnLogin.Click += BtnLogin_Click;
             // 
             // lblCorreo
             // 
@@ -50,7 +55,7 @@
             lblCorreo.BackColor = Color.Transparent;
             lblCorreo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblCorreo.ForeColor = SystemColors.ControlLight;
-            lblCorreo.Location = new Point(379, 56);
+            lblCorreo.Location = new Point(350, 66);
             lblCorreo.Name = "lblCorreo";
             lblCorreo.Size = new Size(76, 32);
             lblCorreo.TabIndex = 1;
@@ -59,17 +64,19 @@
             // 
             // TxtEmail
             // 
-            TxtEmail.Location = new Point(326, 102);
+            TxtEmail.Location = new Point(297, 112);
             TxtEmail.Name = "TxtEmail";
             TxtEmail.Size = new Size(191, 27);
             TxtEmail.TabIndex = 2;
+            TxtEmail.Text = "admin@gmail.com";
             // 
-            // textBox1
+            // TxtContrasenia
             // 
-            textBox1.Location = new Point(326, 231);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(191, 27);
-            textBox1.TabIndex = 3;
+            TxtContrasenia.Location = new Point(297, 241);
+            TxtContrasenia.Name = "TxtContrasenia";
+            TxtContrasenia.Size = new Size(191, 27);
+            TxtContrasenia.TabIndex = 3;
+            TxtContrasenia.Text = "admin1234";
             // 
             // lblContrasenia
             // 
@@ -77,7 +84,7 @@
             lblContrasenia.BackColor = Color.Transparent;
             lblContrasenia.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblContrasenia.ForeColor = SystemColors.ButtonHighlight;
-            lblContrasenia.Location = new Point(350, 179);
+            lblContrasenia.Location = new Point(321, 189);
             lblContrasenia.Name = "lblContrasenia";
             lblContrasenia.Size = new Size(143, 32);
             lblContrasenia.TabIndex = 4;
@@ -92,7 +99,7 @@
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(777, 450);
             Controls.Add(lblContrasenia);
-            Controls.Add(textBox1);
+            Controls.Add(TxtContrasenia);
             Controls.Add(TxtEmail);
             Controls.Add(lblCorreo);
             Controls.Add(BtnLogin);
@@ -109,7 +116,7 @@
         private Button BtnLogin;
         private Label lblCorreo;
         private TextBox TxtEmail;
-        private TextBox textBox1;
+        private TextBox TxtContrasenia;
         private Label lblContrasenia;
     }
 }

@@ -20,7 +20,7 @@ namespace Persistencia.DalDatabase
                 command.Parameters.AddWithValue("@Apellido", cliente.Apellido);
                 command.Parameters.AddWithValue("@Telefono", cliente.Telefono);
                 command.Parameters.AddWithValue("@Email", cliente.Email);
-                command.Parameters.AddWithValue("@NroTarjeta", cliente.NroTarjeta);
+                command.Parameters.AddWithValue("@NroTarjeta", cliente.NroTarjeta ?? (object)DBNull.Value);
                 command.Parameters.AddWithValue("@id_tipoCliente", cliente.TipoCliente);
                 command.ExecuteNonQuery();
 
@@ -99,7 +99,7 @@ namespace Persistencia.DalDatabase
                         Apellido = reader.GetString(2),
                         Telefono = reader.GetString(3),
                         Email = reader.GetString(4),
-                        NroTarjeta = Convert.ToInt64(reader[5]),
+                        NroTarjeta = reader.GetString(5),
                         TipoCliente = (Entidades.Enums.TipoCliente)reader.GetInt32(6)
                     };
                     return cliente;
@@ -138,8 +138,8 @@ namespace Persistencia.DalDatabase
                         Telefono = reader.GetString(3),
                         Email = reader.GetString(4),
                         NroTarjeta = reader.IsDBNull(5)
-                            ? 0
-                            : Convert.ToInt64(reader[5]),
+                            ? string.Empty
+                            : reader.GetString(5),
                         TipoCliente = (Entidades.Enums.TipoCliente)reader.GetInt32(6)
                     };
                     clientes.Add(cliente);

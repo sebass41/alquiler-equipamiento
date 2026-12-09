@@ -4,9 +4,9 @@ using Persistencia.Interfaces;
 
 namespace Persistencia.DalDatabase
 {
-    internal class UsuarioDb : IUsuarioPersistencia
+    public class UsuarioDb : IUsuarioPersistencia
     {
-        public Usuario ObtenerUsuario(Usuario usuario)
+        public Usuario ObtenerUsuarioPorCorreo(string email)
         {
             SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
             try
@@ -16,7 +16,7 @@ namespace Persistencia.DalDatabase
                     "FROM USUARIO " +
                     "WHERE Correo = @Correo";
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Correo", usuario.Correo);
+                command.Parameters.AddWithValue("@Correo", email);
 
                 SqlDataReader reader = command.ExecuteReader();
                 if (reader.Read())
@@ -24,7 +24,7 @@ namespace Persistencia.DalDatabase
                     return new Usuario
                     {
                         Nombre = reader["Nombre"].ToString(),
-                        Correo = usuario.Correo,
+                        Correo = email,
                         Contrasena = reader["Contrasenia"].ToString(),
                         TipoUsuario = reader["Tipo_empleado"].ToString()
                     };
@@ -35,6 +35,31 @@ namespace Persistencia.DalDatabase
             {
                 Console.WriteLine($"Error al autenticar el usuario: {ex.Message}");
                 return null;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
+        }
+
+        public bool Login(string email, string contrasena)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            try
+            {
+                connection.Open();
+                string query = "SELECT COUNT(*) FROM USUARIO WHERE Correo = @Correo AND Contrasenia = @Contrasenia";
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@Correo", email);
+                command.Parameters.AddWithValue("@Contrasenia", contrasena);
+                int count = (int)command.ExecuteScalar();
+                return count > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al autenticar el usuario: {ex.Message}");
+                return false;
             }
             finally
             {
