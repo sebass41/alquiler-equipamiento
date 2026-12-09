@@ -5,6 +5,8 @@
 		REFERENCES CLIENTE(Id_cliente),
 	Id_pedido INTEGER NOT NULL
 		REFERENCES PEDIDO(Id_pedido),
+	Id_solicitud INTEGER NOT NULL
+		REFERENCES SOLICITUD(Id_solicitud),
 	Puntacion INTEGER,
 	Monto MONEY NOT NULL,
 	Comentario TEXT

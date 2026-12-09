@@ -96,6 +96,7 @@
     <Build Include="dbo\Tables\CUOTA.sql" />
     <Build Include="dbo\Tables\PAGO.sql" />
     <Build Include="dbo\Tables\USUARIO.sql" />
+    <Build Include="dbo\Tables\SOLICITUD_EQUIPAMIENTO.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\TipoUsuario.sql" />
