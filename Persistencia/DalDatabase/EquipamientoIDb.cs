@@ -1,20 +1,56 @@
 ﻿using Entidades;
+using Entidades.Enums;
 using Microsoft.Data.SqlClient;
 using Persistencia.Interfaces;
+using System.Reflection;
 
 namespace Persistencia.DalDatabase
 {
     public class EquipamientoIDb : IEquipamientoIPersistencia
     {
-        public List<Equipamiento> ObtenerEquipamientos()
+        public List<EquipamientoI> ObtenerEquipamientos()
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            try
+            {
+                connection.Open();
+                string query = "SELECT e.Id_equipamiento, e.Id_tipoEquipamiento, e.Id_proveedor, e.Estado, ei.Id_modelo " +
+                                "FROM EQUIPAMIENTO e " +
+                                "INNER JOIN EQUIPAMIENTO_I ei " +
+                                    "ON ei.Id_equipamiento_I = e.Id_equipamiento";
+
+                SqlCommand command = new SqlCommand(query, connection);
+                SqlDataReader reader = command.ExecuteReader();
+                List<EquipamientoI> equipamientos = new List<EquipamientoI>();
+                while (reader.Read())
+                {
+                    int Id = reader.GetInt32(0);
+                    TipoEquipamiento Tipo = (TipoEquipamiento)reader.GetInt32(1);
+                    int Proveedor = reader.GetInt32(2);
+                    string Estado = reader.GetString(3);
+                    int Modelo = reader.GetInt32(4);
+
+                    EquipamientoI equipamiento = new EquipamientoI(Id, Tipo, Proveedor, Estado, Modelo);
+                    equipamientos.Add(equipamiento);
+                }
+                return equipamientos;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener los usuarios: {ex.Message}");
+                return null;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
+        }
+        public EquipamientoI ObtenerEquipamiento(int idEquipamiento)
         {
             throw new NotImplementedException();
         }
-        public Equipamiento ObtenerEquipamiento(int idEquipamiento)
-        {
-            throw new NotImplementedException();
-        }
-        public int AgregarEquipamiento(Equipamiento equipamiento)
+        public int AgregarEquipamiento(EquipamientoI equipamiento)
         {
             if (equipamiento is not EquipamientoI individual)
                 return 0;
@@ -36,7 +72,6 @@ namespace Persistencia.DalDatabase
 
                 int idEquipamiento = (int)command.ExecuteScalar();
 
-
                 command.ExecuteNonQuery();
                 return 0;
             }
@@ -53,7 +88,7 @@ namespace Persistencia.DalDatabase
             }
 
         }
-        public bool ModificarEquipamiento(Equipamiento equipamiento)
+        public bool ModificarEquipamiento(EquipamientoI equipamiento)
         {
             throw new NotImplementedException();
         }

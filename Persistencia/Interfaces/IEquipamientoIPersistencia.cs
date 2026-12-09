@@ -4,10 +4,10 @@ namespace Persistencia.Interfaces
 {
     public interface IEquipamientoIPersistencia
     {
-        List<Entidades.Equipamiento> ObtenerEquipamientos();
-        Entidades.Equipamiento ObtenerEquipamiento(int idEquipamiento);
-        int AgregarEquipamiento(Entidades.Equipamiento equipamiento);
-        bool ModificarEquipamiento(Entidades.Equipamiento equipamiento);
+        List<EquipamientoI> ObtenerEquipamientos();
+        EquipamientoI ObtenerEquipamiento(int idEquipamiento);
+        int AgregarEquipamiento(EquipamientoI equipamiento);
+        bool ModificarEquipamiento(EquipamientoI equipamiento);
         bool EliminarEquipamiento(int idEquipamiento);
     }
 }

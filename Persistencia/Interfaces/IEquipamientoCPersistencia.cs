@@ -1,15 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Entidades;
 
 namespace Persistencia.Interfaces
 {
     public interface IEquipamientoCPersistencia
     {
-        List<Entidades.Equipamiento> ObtenerEquipamientos();
-        Entidades.Equipamiento ObtenerEquipamiento(int idEquipamiento);
-        int AgregarEquipamiento(Entidades.Equipamiento equipamiento);
-        bool ModificarEquipamiento(Entidades.Equipamiento equipamiento);
+        List<EquipamientoC> ObtenerEquipamientos();
+        EquipamientoC ObtenerEquipamiento(int idEquipamiento);
+        int AgregarEquipamiento(EquipamientoC equipamiento);
+        bool ModificarEquipamiento(EquipamientoC equipamiento);
         bool EliminarEquipamiento(int idEquipamiento);
     }
 }

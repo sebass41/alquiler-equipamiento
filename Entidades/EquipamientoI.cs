@@ -5,7 +5,7 @@ namespace Entidades
     {
         public int Modelo { get; set; }
 
-        public EquipamientoI(TipoEquipamiento tipo, string proveedor, string estado, int modelo) : base(tipo, proveedor, estado)
+        public EquipamientoI(int id, TipoEquipamiento tipo, int proveedor, string estado, int modelo) : base(id, tipo, proveedor, estado)
         {
             Modelo = modelo;
         }
