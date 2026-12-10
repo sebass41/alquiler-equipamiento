@@ -9,5 +9,6 @@ namespace Persistencia.Interfaces
         int AgregarEquipamiento(EquipamientoI equipamiento);
         bool ModificarEquipamiento(EquipamientoI equipamiento);
         bool EliminarEquipamiento(int idEquipamiento);
+        bool AgregarADesposito(int idEquipamiento, int idDeposito);
     }
 }

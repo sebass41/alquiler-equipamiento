@@ -15,7 +15,7 @@ namespace WinFormsApp1
 
         private void TsmiAgregarCliente_Click(object sender, EventArgs e)
         {
-            FrmIngresarCliente frmAlta = new();
+            FrmRegistrarSolicitud frmAlta = new();
             //frmAlta.MdiParent = this;
             DialogResult resultALta = frmAlta.ShowDialog();
             if (resultALta == DialogResult.OK)
