@@ -85,6 +85,29 @@ namespace Persistencia.DalDatabase
             {
                 if (connection.State == System.Data.ConnectionState.Open)
                     connection.Close();
+
+            }
+        }
+
+        public bool AgregarADesposito(int idEquipamiento, int idDeposito, int cantidad)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            try
+            {
+                connection.Open();
+                string query = "INSERT INTO DEPOSITO_EQUIPAMIENTO (Id_deposito, Id_equipamiento, Cantidad) " +
+                               "VALUES (@id_deposito, @id_equipamiento, @cantidad)";
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@id_deposito", idDeposito);
+                command.Parameters.AddWithValue("@id_equipamiento", idEquipamiento);
+                command.Parameters.AddWithValue("@cantidad", cantidad);
+                int rowsAffected = command.ExecuteNonQuery();
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al agregar el equipamiento al depósito: {ex.Message}");
+                return false;
             }
         }
         public int AgregarEquipamiento(EquipamientoC equipamiento)
@@ -168,6 +191,9 @@ namespace Persistencia.DalDatabase
                     connection.Close();
             }
         }
+    
+
+        
         public bool EliminarEquipamiento(int idEquipamiento)
         {
             SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -203,31 +229,6 @@ namespace Persistencia.DalDatabase
             }
         }
 
-        public bool AgregarADesposito(int idEquipamiento, int idDeposito, int cantidad)
-        {
-            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
-            try
-            {
-                connection.Open();
-                string query = "INSERT INTO DEPOSITO_EQUIPAMIENTO (Id_deposito, Id_equipamiento, Cantidad) " +
-                               "VALUES (@id_deposito, @id_equipamiento, @cantidad)";
-                SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@id_deposito", idDeposito);
-                command.Parameters.AddWithValue("@id_equipamiento", idEquipamiento);
-                command.Parameters.AddWithValue("@cantidad", cantidad);
-                int rowsAffected = command.ExecuteNonQuery();
-                return rowsAffected > 0;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al agregar el equipamiento al depósito: {ex.Message}");
-                return false;
-            }
-            finally
-            {
-                if (connection.State == System.Data.ConnectionState.Open)
-                    connection.Close();
-            }
-        }
     }
 }
+

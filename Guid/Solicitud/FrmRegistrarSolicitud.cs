@@ -17,33 +17,24 @@ namespace Guid.Solicitudes
         public FrmRegistrarSolicitud()
         {
             InitializeComponent();
-            CboTipoCliente.DataSource = tiposCliente;
+            CboCliente.DataSource = tiposCliente;
         }
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
             
-            string nombre = txtNombre.Text;
-            string apellido = txtApellido.Text;
+            int cliente = (int)CboCliente.SelectedItem;
+            //int evento = (int)CboEquipamiento.SelectedItem;
             string telefono = txtTelefono.Text;
             string email = txtEmail.Text;
             string? tarjeta = string.IsNullOrWhiteSpace(txtTarjeta.Text)
                 ? null
                 : txtTarjeta.Text.Trim();
 
-            var cliente = new Cliente()
-            {
-                Nombre = nombre,
-                Apellido = apellido,
-                Telefono = telefono,
-                Email = email,
-                NroTarjeta = tarjeta,
-                TipoCliente = (TipoCliente)CboTipoCliente.SelectedItem
-            };
 
             try
             {
-                GestorCliente gestor = new GestorCliente();
-                gestor.AgregarCliente(cliente);
+                GestorSolicitud gestor = new();
+                //gestor.AgregarCliente(cliente);
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }

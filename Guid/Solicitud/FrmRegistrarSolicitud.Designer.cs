@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             label2 = new Label();
-            lblNombre = new Label();
+            lblEvento = new Label();
             lblApellido = new Label();
             lblTelefono = new Label();
             lblEmail = new Label();
             lblTarjeta = new Label();
             txtApellido = new TextBox();
-            txtNombre = new TextBox();
             txtEmail = new TextBox();
             txtTelefono = new TextBox();
             txtTarjeta = new TextBox();
-            CboTipoCliente = new ComboBox();
+            CboCliente = new ComboBox();
             BtnGuardar = new Button();
             BtnCancelar = new Button();
+            CboEvento = new ComboBox();
             SuspendLayout();
             // 
             // label2
@@ -51,21 +51,21 @@
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label2.Location = new Point(65, 37);
             label2.Name = "label2";
-            label2.Size = new Size(126, 28);
+            label2.Size = new Size(78, 28);
             label2.TabIndex = 1;
-            label2.Text = "Tipo Cliente";
+            label2.Text = "Cliente";
             label2.Click += BtnGuardar_Click;
             // 
-            // lblNombre
+            // lblEvento
             // 
-            lblNombre.AutoSize = true;
-            lblNombre.BackColor = Color.Transparent;
-            lblNombre.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblNombre.Location = new Point(94, 88);
-            lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(89, 28);
-            lblNombre.TabIndex = 2;
-            lblNombre.Text = "Nombre";
+            lblEvento.AutoSize = true;
+            lblEvento.BackColor = Color.Transparent;
+            lblEvento.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblEvento.Location = new Point(94, 88);
+            lblEvento.Name = "lblEvento";
+            lblEvento.Size = new Size(77, 28);
+            lblEvento.TabIndex = 2;
+            lblEvento.Text = "Evento";
             // 
             // lblApellido
             // 
@@ -120,15 +120,6 @@
             txtApellido.TabIndex = 10;
             txtApellido.Text = "Alvez";
             // 
-            // txtNombre
-            // 
-            txtNombre.Location = new Point(197, 92);
-            txtNombre.Margin = new Padding(3, 4, 3, 4);
-            txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(225, 27);
-            txtNombre.TabIndex = 9;
-            txtNombre.Text = "Julian";
-            // 
             // txtEmail
             // 
             txtEmail.Location = new Point(197, 273);
@@ -155,15 +146,15 @@
             txtTarjeta.Size = new Size(225, 27);
             txtTarjeta.TabIndex = 13;
             // 
-            // CboTipoCliente
+            // CboCliente
             // 
-            CboTipoCliente.FormattingEnabled = true;
-            CboTipoCliente.Location = new Point(197, 37);
-            CboTipoCliente.Margin = new Padding(3, 4, 3, 4);
-            CboTipoCliente.Name = "CboTipoCliente";
-            CboTipoCliente.Size = new Size(225, 28);
-            CboTipoCliente.TabIndex = 14;
-            CboTipoCliente.SelectedIndexChanged += CboTipoCliente_SelectedIndexChanged;
+            CboCliente.FormattingEnabled = true;
+            CboCliente.Location = new Point(197, 37);
+            CboCliente.Margin = new Padding(3, 4, 3, 4);
+            CboCliente.Name = "CboCliente";
+            CboCliente.Size = new Size(225, 28);
+            CboCliente.TabIndex = 14;
+            CboCliente.SelectedIndexChanged += CboTipoCliente_SelectedIndexChanged;
             // 
             // BtnGuardar
             // 
@@ -187,29 +178,37 @@
             BtnCancelar.UseVisualStyleBackColor = true;
             BtnCancelar.Click += BtnCancelar_Click_1;
             // 
-            // FrmIngresarCliente
+            // CboEvento
+            // 
+            CboEvento.FormattingEnabled = true;
+            CboEvento.Location = new Point(197, 98);
+            CboEvento.Name = "CboEvento";
+            CboEvento.Size = new Size(225, 28);
+            CboEvento.TabIndex = 17;
+            // 
+            // FrmRegistrarSolicitud
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.fondo_registros;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(511, 489);
+            Controls.Add(CboEvento);
             Controls.Add(BtnCancelar);
             Controls.Add(BtnGuardar);
-            Controls.Add(CboTipoCliente);
+            Controls.Add(CboCliente);
             Controls.Add(txtTarjeta);
             Controls.Add(txtEmail);
             Controls.Add(txtTelefono);
             Controls.Add(txtApellido);
-            Controls.Add(txtNombre);
             Controls.Add(lblTarjeta);
             Controls.Add(lblEmail);
             Controls.Add(lblTelefono);
             Controls.Add(lblApellido);
-            Controls.Add(lblNombre);
+            Controls.Add(lblEvento);
             Controls.Add(label2);
             Margin = new Padding(3, 4, 3, 4);
-            Name = "FrmIngresarCliente";
+            Name = "FrmRegistrarSolicitud";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Ingresar Cliente";
             ResumeLayout(false);
@@ -218,18 +217,18 @@
 
         #endregion
         private Label label2;
-        private Label lblNombre;
+        private Label lblEvento;
         private Label lblApellido;
         private Label lblTelefono;
         private Label lblEmail;
         private Label lblTarjeta;
         private TextBox txtApellido;
-        private TextBox txtNombre;
         private TextBox txtEmail;
         private TextBox txtTelefono;
         private TextBox txtTarjeta;
-        private ComboBox CboTipoCliente;
+        private ComboBox CboCliente;
         private Button BtnGuardar;
         private Button BtnCancelar;
+        private ComboBox CboEvento;
     }
 }

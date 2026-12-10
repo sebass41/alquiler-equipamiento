@@ -4,7 +4,7 @@ using Entidades.Enums;
 
 namespace Guid.Clientes
 {
-    public partial class FrmRegistrarSolicitud : Form
+    public partial class FrmIngresarCliente : Form
     {
         private List<TipoCliente> tiposCliente = new List<TipoCliente>
         {
@@ -14,7 +14,7 @@ namespace Guid.Clientes
             TipoCliente.ORGANIZACION,
             TipoCliente.PERSONAL
         };
-        public FrmRegistrarSolicitud()
+        public FrmIngresarCliente()
         {
             InitializeComponent();
             CboTipoCliente.DataSource = tiposCliente;

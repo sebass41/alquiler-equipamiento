@@ -1,6 +1,6 @@
 ﻿namespace Guid.Clientes
 {
-    partial class FrmRegistrarSolicitud
+    partial class FrmIngresarCliente
     {
         /// <summary>
         /// Required designer variable.

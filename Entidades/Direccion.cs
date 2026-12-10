@@ -7,14 +7,21 @@ namespace Entidades
 		public int Id { get; set; }
 		public string Ciudad { get; set; }
 		public string Calle { get; set; }
-		public int Numero { get; set; }
+		public string Numero { get; set; }
 
-		public Direccion(int id, string ciudad, string calle, int numero)
+		public Direccion(int id, string ciudad, string calle, string numero)
 		{
 			Id = id;
 			Ciudad = ciudad;
 			Calle = calle;
 			Numero = numero;	
 		}
-	}
+
+        public Direccion(string ciudad, string calle, string numero)
+        {
+            Ciudad = ciudad;
+            Calle = calle;
+            Numero = numero;
+        }
+    }
 }

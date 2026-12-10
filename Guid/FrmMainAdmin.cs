@@ -1,5 +1,7 @@
 using Guid.Clientes;
 using Guid.Equipamientos;
+using Guid.Solicitudes;
+using Guid.Evento;
 using Gestores;
 using Entidades;
 
@@ -15,14 +17,13 @@ namespace WinFormsApp1
 
         private void TsmiAgregarCliente_Click(object sender, EventArgs e)
         {
-            FrmRegistrarSolicitud frmAlta = new();
+            FrmIngresarCliente frmAlta = new();
             //frmAlta.MdiParent = this;
             DialogResult resultALta = frmAlta.ShowDialog();
             if (resultALta == DialogResult.OK)
             {
                 MessageBox.Show($"El cliente fue agregado satisfactoriamente.");
             }
-
         }
 
 
@@ -51,6 +52,16 @@ namespace WinFormsApp1
             if (resultALta == DialogResult.OK)
             {
                 MessageBox.Show($"El equipamiento fue agregado satisfactoriamente.");
+            }
+        }
+
+        private void TsmiNuevaSolicitud_Click(object sender, EventArgs e)
+        {
+            FrmRegistrarEvento nuevoEvento = new();
+            DialogResult resultALta = nuevoEvento.ShowDialog();
+            if (resultALta == DialogResult.OK)
+            {
+                MessageBox.Show($"El evento fue agregado satisfactoriamente.");
             }
         }
     }

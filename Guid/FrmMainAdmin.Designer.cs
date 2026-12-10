@@ -41,6 +41,7 @@
             verTodosToolStripMenuItem = new ToolStripMenuItem();
             solicitudesToolStripMenuItem = new ToolStripMenuItem();
             eventosToolStripMenuItem = new ToolStripMenuItem();
+            TsmiNuevaSolicitud = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -67,7 +68,7 @@
             // 
             TsmiAgregarCliente.Image = Guid.Properties.Resources.agregar_icon;
             TsmiAgregarCliente.Name = "TsmiAgregarCliente";
-            TsmiAgregarCliente.Size = new Size(157, 26);
+            TsmiAgregarCliente.Size = new Size(224, 26);
             TsmiAgregarCliente.Text = "Nuevo";
             TsmiAgregarCliente.Click += TsmiAgregarCliente_Click;
             // 
@@ -75,7 +76,7 @@
             // 
             TsmiVerTodos.Image = Guid.Properties.Resources.view_icon;
             TsmiVerTodos.Name = "TsmiVerTodos";
-            TsmiVerTodos.Size = new Size(157, 26);
+            TsmiVerTodos.Size = new Size(224, 26);
             TsmiVerTodos.Text = "Ver Todos";
             TsmiVerTodos.Click += TsmiVerTodos_Click;
             // 
@@ -118,6 +119,7 @@
             // 
             // solicitudesToolStripMenuItem
             // 
+            solicitudesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiNuevaSolicitud });
             solicitudesToolStripMenuItem.Name = "solicitudesToolStripMenuItem";
             solicitudesToolStripMenuItem.Size = new Size(95, 24);
             solicitudesToolStripMenuItem.Text = "Solicitudes";
@@ -127,6 +129,13 @@
             eventosToolStripMenuItem.Name = "eventosToolStripMenuItem";
             eventosToolStripMenuItem.Size = new Size(74, 24);
             eventosToolStripMenuItem.Text = "Eventos";
+            // 
+            // TsmiNuevaSolicitud
+            // 
+            TsmiNuevaSolicitud.Name = "TsmiNuevaSolicitud";
+            TsmiNuevaSolicitud.Size = new Size(224, 26);
+            TsmiNuevaSolicitud.Text = "Nueva Solicitud";
+            TsmiNuevaSolicitud.Click += TsmiNuevaSolicitud_Click;
             // 
             // FrmMainAdmin
             // 
@@ -160,5 +169,6 @@
         private ToolStripMenuItem TsmiAgregarEquipamientoI;
         private ToolStripMenuItem TsmiAgregarEquipamientoC;
         private ToolStripMenuItem verTodosToolStripMenuItem;
+        private ToolStripMenuItem TsmiNuevaSolicitud;
     }
 }
