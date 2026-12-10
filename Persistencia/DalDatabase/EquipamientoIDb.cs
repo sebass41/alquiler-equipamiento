@@ -58,8 +58,7 @@ namespace Persistencia.DalDatabase
             connection.Open();
             SqlTransaction transaction = connection.BeginTransaction();
             try
-            {
-            
+            {     
 
                 string query = "INSERT INTO EQUIPAMIENTO (id_TipoEquipamiento, Id_proveedor, Estado) " +
                                 "OUTPUT INSERTED.Id_equipamiento " + // hace que SQL Server devuelva el ID recién generado.
