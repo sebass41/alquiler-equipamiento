@@ -89,15 +89,18 @@ namespace Persistencia.DalDatabase
         }
         public int AgregarEquipamiento(EquipamientoC equipamiento)
         {
+            if (equipamiento is not EquipamientoC cantidad)
+                return 0;
             SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
-            SqlTransaction transaction = null;
+            connection.Open();
+            SqlTransaction transaction = connection.BeginTransaction();
+
             try
             {
-                connection.Open();
-                transaction = connection.BeginTransaction();
 
                 string query1 = "INSERT INTO EQUIPAMIENTO (Id_tipoEquipamiento, Id_proveedor, Estado) " +
-                                "VALUES (@tipo, @proveedor, @estado); ";
+                                "OUTPUT INSERTED.Id_equipamiento " + // hace que SQL Server devuelva el ID recién generado.
+                                 "VALUES (@tipo, @proveedor, @estado); ";
                 SqlCommand command1 = new SqlCommand(query1, connection, transaction);
                 command1.Parameters.AddWithValue("@tipo", (int)equipamiento.Tipo);
                 command1.Parameters.AddWithValue("@proveedor", equipamiento.Proveedor);
