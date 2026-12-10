@@ -28,137 +28,71 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label2 = new Label();
+            lblCliente = new Label();
             lblEvento = new Label();
-            lblApellido = new Label();
-            lblTelefono = new Label();
-            lblEmail = new Label();
-            lblTarjeta = new Label();
-            txtApellido = new TextBox();
-            txtEmail = new TextBox();
-            txtTelefono = new TextBox();
-            txtTarjeta = new TextBox();
+            lblObservaciones = new Label();
+            txtObservaciones = new TextBox();
             CboCliente = new ComboBox();
             BtnGuardar = new Button();
             BtnCancelar = new Button();
-            CboEvento = new ComboBox();
+            lblIdEvento = new Label();
             SuspendLayout();
             // 
-            // label2
+            // lblCliente
             // 
-            label2.AutoSize = true;
-            label2.BackColor = Color.Transparent;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label2.Location = new Point(65, 37);
-            label2.Name = "label2";
-            label2.Size = new Size(78, 28);
-            label2.TabIndex = 1;
-            label2.Text = "Cliente";
-            label2.Click += BtnGuardar_Click;
+            lblCliente.AutoSize = true;
+            lblCliente.BackColor = Color.Transparent;
+            lblCliente.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCliente.Location = new Point(118, 82);
+            lblCliente.Name = "lblCliente";
+            lblCliente.Size = new Size(78, 28);
+            lblCliente.TabIndex = 1;
+            lblCliente.Text = "Cliente";
+            lblCliente.Click += BtnGuardar_Click;
             // 
             // lblEvento
             // 
             lblEvento.AutoSize = true;
             lblEvento.BackColor = Color.Transparent;
             lblEvento.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblEvento.Location = new Point(94, 88);
+            lblEvento.Location = new Point(46, 19);
             lblEvento.Name = "lblEvento";
-            lblEvento.Size = new Size(77, 28);
+            lblEvento.Size = new Size(82, 28);
             lblEvento.TabIndex = 2;
-            lblEvento.Text = "Evento";
+            lblEvento.Text = "Evento:";
             // 
-            // lblApellido
+            // lblObservaciones
             // 
-            lblApellido.AutoSize = true;
-            lblApellido.BackColor = Color.Transparent;
-            lblApellido.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblApellido.Location = new Point(92, 155);
-            lblApellido.Name = "lblApellido";
-            lblApellido.Size = new Size(91, 28);
-            lblApellido.TabIndex = 3;
-            lblApellido.Text = "Apellido";
+            lblObservaciones.AutoSize = true;
+            lblObservaciones.BackColor = Color.Transparent;
+            lblObservaciones.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblObservaciones.Location = new Point(46, 138);
+            lblObservaciones.Name = "lblObservaciones";
+            lblObservaciones.Size = new Size(150, 28);
+            lblObservaciones.TabIndex = 7;
+            lblObservaciones.Text = "Observaciones";
             // 
-            // lblTelefono
+            // txtObservaciones
             // 
-            lblTelefono.AutoSize = true;
-            lblTelefono.BackColor = Color.Transparent;
-            lblTelefono.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblTelefono.Location = new Point(89, 213);
-            lblTelefono.Name = "lblTelefono";
-            lblTelefono.Size = new Size(94, 28);
-            lblTelefono.TabIndex = 5;
-            lblTelefono.Text = "Telefono";
-            // 
-            // lblEmail
-            // 
-            lblEmail.AutoSize = true;
-            lblEmail.BackColor = Color.Transparent;
-            lblEmail.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblEmail.Location = new Point(94, 272);
-            lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(64, 28);
-            lblEmail.TabIndex = 6;
-            lblEmail.Text = "Email";
-            // 
-            // lblTarjeta
-            // 
-            lblTarjeta.AutoSize = true;
-            lblTarjeta.BackColor = Color.Transparent;
-            lblTarjeta.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblTarjeta.Location = new Point(106, 341);
-            lblTarjeta.Name = "lblTarjeta";
-            lblTarjeta.Size = new Size(77, 28);
-            lblTarjeta.TabIndex = 7;
-            lblTarjeta.Text = "Tarjeta";
-            // 
-            // txtApellido
-            // 
-            txtApellido.Location = new Point(197, 156);
-            txtApellido.Margin = new Padding(3, 4, 3, 4);
-            txtApellido.Name = "txtApellido";
-            txtApellido.Size = new Size(225, 27);
-            txtApellido.TabIndex = 10;
-            txtApellido.Text = "Alvez";
-            // 
-            // txtEmail
-            // 
-            txtEmail.Location = new Point(197, 273);
-            txtEmail.Margin = new Padding(3, 4, 3, 4);
-            txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(225, 27);
-            txtEmail.TabIndex = 12;
-            txtEmail.Text = "ju@mail.con";
-            // 
-            // txtTelefono
-            // 
-            txtTelefono.Location = new Point(197, 213);
-            txtTelefono.Margin = new Padding(3, 4, 3, 4);
-            txtTelefono.Name = "txtTelefono";
-            txtTelefono.Size = new Size(225, 27);
-            txtTelefono.TabIndex = 11;
-            txtTelefono.Text = "098777458";
-            // 
-            // txtTarjeta
-            // 
-            txtTarjeta.Location = new Point(197, 341);
-            txtTarjeta.Margin = new Padding(3, 4, 3, 4);
-            txtTarjeta.Name = "txtTarjeta";
-            txtTarjeta.Size = new Size(225, 27);
-            txtTarjeta.TabIndex = 13;
+            txtObservaciones.Location = new Point(246, 138);
+            txtObservaciones.Margin = new Padding(3, 4, 3, 4);
+            txtObservaciones.Multiline = true;
+            txtObservaciones.Name = "txtObservaciones";
+            txtObservaciones.Size = new Size(225, 74);
+            txtObservaciones.TabIndex = 13;
             // 
             // CboCliente
             // 
             CboCliente.FormattingEnabled = true;
-            CboCliente.Location = new Point(197, 37);
+            CboCliente.Location = new Point(246, 82);
             CboCliente.Margin = new Padding(3, 4, 3, 4);
             CboCliente.Name = "CboCliente";
             CboCliente.Size = new Size(225, 28);
             CboCliente.TabIndex = 14;
-            CboCliente.SelectedIndexChanged += CboTipoCliente_SelectedIndexChanged;
             // 
             // BtnGuardar
             // 
-            BtnGuardar.Location = new Point(318, 416);
+            BtnGuardar.Location = new Point(309, 296);
             BtnGuardar.Margin = new Padding(3, 4, 3, 4);
             BtnGuardar.Name = "BtnGuardar";
             BtnGuardar.Size = new Size(104, 37);
@@ -169,22 +103,25 @@
             // 
             // BtnCancelar
             // 
-            BtnCancelar.Location = new Point(197, 416);
+            BtnCancelar.Location = new Point(188, 296);
             BtnCancelar.Margin = new Padding(3, 4, 3, 4);
             BtnCancelar.Name = "BtnCancelar";
             BtnCancelar.Size = new Size(104, 37);
             BtnCancelar.TabIndex = 16;
             BtnCancelar.Text = "Cancelar";
             BtnCancelar.UseVisualStyleBackColor = true;
-            BtnCancelar.Click += BtnCancelar_Click_1;
+            BtnCancelar.Click += BtnCancelar_Click;
             // 
-            // CboEvento
+            // lblIdEvento
             // 
-            CboEvento.FormattingEnabled = true;
-            CboEvento.Location = new Point(197, 98);
-            CboEvento.Name = "CboEvento";
-            CboEvento.Size = new Size(225, 28);
-            CboEvento.TabIndex = 17;
+            lblIdEvento.AutoSize = true;
+            lblIdEvento.BackColor = Color.Transparent;
+            lblIdEvento.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblIdEvento.Location = new Point(134, 19);
+            lblIdEvento.Name = "lblIdEvento";
+            lblIdEvento.Size = new Size(24, 28);
+            lblIdEvento.TabIndex = 17;
+            lblIdEvento.Text = "0";
             // 
             // FrmRegistrarSolicitud
             // 
@@ -192,43 +129,34 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.fondo_registros;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(511, 489);
-            Controls.Add(CboEvento);
+            ClientSize = new Size(511, 364);
+            Controls.Add(lblIdEvento);
             Controls.Add(BtnCancelar);
             Controls.Add(BtnGuardar);
             Controls.Add(CboCliente);
-            Controls.Add(txtTarjeta);
-            Controls.Add(txtEmail);
-            Controls.Add(txtTelefono);
-            Controls.Add(txtApellido);
-            Controls.Add(lblTarjeta);
-            Controls.Add(lblEmail);
-            Controls.Add(lblTelefono);
-            Controls.Add(lblApellido);
+            Controls.Add(txtObservaciones);
+            Controls.Add(lblObservaciones);
             Controls.Add(lblEvento);
-            Controls.Add(label2);
+            Controls.Add(lblCliente);
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmRegistrarSolicitud";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Ingresar Cliente";
+            Text = "Nueva Solicitud";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private Label label2;
+        private Label lblCliente;
         private Label lblEvento;
-        private Label lblApellido;
-        private Label lblTelefono;
-        private Label lblEmail;
-        private Label lblTarjeta;
+        private Label lblObservaciones;
         private TextBox txtApellido;
         private TextBox txtEmail;
         private TextBox txtTelefono;
-        private TextBox txtTarjeta;
+        private TextBox txtObservaciones;
         private ComboBox CboCliente;
         private Button BtnGuardar;
         private Button BtnCancelar;
-        private ComboBox CboEvento;
+        private Label lblIdEvento;
     }
 }

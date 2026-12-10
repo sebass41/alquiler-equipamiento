@@ -5,26 +5,34 @@ namespace Entidades
     {
         public int Id { get; set; }
         public int IdCliente { get; set; }
-        public int IdEquipamiento { get; set; }
+        public int IdEvento { get; set; }
         public DateTime FechaSolicitud  { get; set; } = DateTime.Now;
-        public DateTime FechaEntrega { get; set; }
         public EstadoSolicitud Estado { get; set; }
-        public Solicitud(int id, int idCliente, int idEquipamiento, DateTime fechaSolicitud, DateTime fechaEntrega, EstadoSolicitud estado)
+        public string ? Observaciones { get; set; }
+
+        public Solicitud(int id, int idCliente, int idEvento, DateTime fechaSolicitud, EstadoSolicitud estado, string? observaciones)
         {
             Id = id;
             IdCliente = idCliente;
-            IdEquipamiento = idEquipamiento;
+            IdEvento = idEvento;
             FechaSolicitud = fechaSolicitud;
-            FechaEntrega = fechaEntrega;
             Estado = estado;
+            Observaciones = observaciones;
         }
-        public Solicitud(int idCliente, int idEquipamiento, DateTime fechaSolicitud, DateTime fechaEntrega, EstadoSolicitud estado)
+        public Solicitud(int idCliente, int idEvento, DateTime fechaSolicitud, EstadoSolicitud estado, string? observaciones)
         {
             IdCliente = idCliente;
-            IdEquipamiento = idEquipamiento;
+            IdEvento = idEvento;
             FechaSolicitud = fechaSolicitud;
-            FechaEntrega = fechaEntrega;
             Estado = estado;
+            Observaciones = observaciones;
+        }
+
+        public Solicitud(int idCliente, int idEvento, string? observaciones)
+        {
+            IdCliente = idCliente;
+            IdEvento = idEvento;
+            Observaciones = observaciones;
         }
     }
 }

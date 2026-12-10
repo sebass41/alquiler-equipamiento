@@ -6,41 +6,36 @@ namespace Guid.Solicitudes
 {
     public partial class FrmRegistrarSolicitud : Form
     {
-        private List<TipoCliente> tiposCliente = new List<TipoCliente>
-        {
-            TipoCliente.EMPRESA,
-            TipoCliente.GOBIERNO,
-            TipoCliente.INSTITUCION,
-            TipoCliente.ORGANIZACION,
-            TipoCliente.PERSONAL
-        };
-        public FrmRegistrarSolicitud()
+        private int _idEvento;
+
+        public FrmRegistrarSolicitud(int idEvento)
         {
             InitializeComponent();
-            CboCliente.DataSource = tiposCliente;
+            _idEvento = idEvento;
+            lblIdEvento.Text = _idEvento.ToString();
+            CargarClientes();
         }
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
-            
-            int cliente = (int)CboCliente.SelectedItem;
-            //int evento = (int)CboEquipamiento.SelectedItem;
-            string telefono = txtTelefono.Text;
-            string email = txtEmail.Text;
-            string? tarjeta = string.IsNullOrWhiteSpace(txtTarjeta.Text)
-                ? null
-                : txtTarjeta.Text.Trim();
 
+            int idCliente = (int)CboCliente.SelectedValue;
+            string observaciones = txtObservaciones.Text;
 
+            Solicitud solicitud = new Solicitud(
+                idCliente,
+                _idEvento,
+                observaciones
+            );
             try
             {
                 GestorSolicitud gestor = new();
-                //gestor.AgregarCliente(cliente);
+                gestor.AgregarSolicitud(solicitud);
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al agregar el cliente: {ex.Message}");
+                MessageBox.Show($"Error al registrar la solicitud: {ex.Message}");
                 this.DialogResult = DialogResult.Abort;
                 this.Close();
             }
@@ -51,17 +46,13 @@ namespace Guid.Solicitudes
             Application.Exit();
         }
 
-        private void BtnCancelar_Click_1(object sender, EventArgs e)
+        private void CargarClientes()
         {
-
-        }
-
-        private void CboTipoCliente_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ComboBox comboBox = (ComboBox)sender;
-            var selectedItem = comboBox.SelectedItem;
-            TipoCliente tipo = (TipoCliente)selectedItem;
-
+            GestorCliente gestorCliente = new GestorCliente();
+            List<Cliente> clientes = gestorCliente.ObtenerClientes();
+            CboCliente.DataSource = clientes;
+            CboCliente.DisplayMember = "Nombre";
+            CboCliente.ValueMember = "Id";
         }
     }
 }

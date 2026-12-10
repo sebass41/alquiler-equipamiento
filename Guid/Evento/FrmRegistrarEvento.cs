@@ -1,6 +1,7 @@
 ﻿using Gestores;
 using Entidades;
 using Entidades.Enums;
+using Guid.Solicitudes;
 
 namespace Guid.Evento
 {
@@ -37,9 +38,16 @@ namespace Guid.Evento
                 var evento = new Entidades.Evento(tipoEvento, direccionId, dateTime, horaInicio, horaFin);
 
                 GestorEvento gestor = new();
-                gestor.RegistrarEvento(evento);
-                this.DialogResult = DialogResult.OK;
-                this.Close();
+                int idEvento = gestor.RegistrarEvento(evento);
+
+                FrmRegistrarSolicitud frmSolicitud = new FrmRegistrarSolicitud(idEvento);
+                DialogResult resultado = frmSolicitud.ShowDialog();
+
+                if (resultado == DialogResult.OK)
+                {
+                    this.DialogResult = DialogResult.OK;
+                    this.Close();
+                }
             }
             catch (Exception ex)
             {

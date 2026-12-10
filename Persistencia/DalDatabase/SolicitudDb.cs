@@ -19,14 +19,15 @@ namespace Persistencia.DalDatabase
             try
             {
                 connection.Open();
-                string query = "INSERT INTO SOLICITUD (Id_cliente, Fecha_solicitud, Fecha_entrega, Estado) " +
-                               "VALUES (@id_cliente, @fecha_solicitud, @fecha_entrega, @estado)";
+                string query = "INSERT INTO SOLICITUD (Id_cliente, Id_evento, Fecha, Estado, Detalle) " +
+                               "VALUES (@id_cliente, @id_evento, @fecha_solicitud, @estado, @detalle)";
                 SqlCommand command = new SqlCommand(query, connection);
 
                 command.Parameters.AddWithValue("@id_cliente", solicitud.IdCliente);
+                command.Parameters.AddWithValue("@id_evento", solicitud.IdEvento);
                 command.Parameters.AddWithValue("@fecha_solicitud", solicitud.FechaSolicitud);
-                command.Parameters.AddWithValue("@fecha_entrega", solicitud.FechaEntrega);
                 command.Parameters.AddWithValue("@estado", solicitud.Estado.ToString());
+                command.Parameters.AddWithValue("@detalle", solicitud.Observaciones ?? (object)DBNull.Value);
                 int rowsAffected = command.ExecuteNonQuery();
                 return rowsAffected;
 
