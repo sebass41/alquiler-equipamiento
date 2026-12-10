@@ -4,7 +4,7 @@
         REFERENCES SOLICITUD(Id_solicitud),
 
     Id_equipamiento INTEGER NOT NULL
-        REFERENCES EQUIPAMIENTO(Id_equipamiento),
+        REFERENCES TIPO_EQUIPAMIENTO(Id_tipoEquipamiento),
 
     Cantidad INTEGER NOT NULL CHECK(Cantidad > 0),
 

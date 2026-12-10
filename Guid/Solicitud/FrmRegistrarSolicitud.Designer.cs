@@ -33,7 +33,7 @@
             lblObservaciones = new Label();
             txtObservaciones = new TextBox();
             CboCliente = new ComboBox();
-            BtnGuardar = new Button();
+            BtnSiguiente = new Button();
             BtnCancelar = new Button();
             lblIdEvento = new Label();
             SuspendLayout();
@@ -48,7 +48,7 @@
             lblCliente.Size = new Size(78, 28);
             lblCliente.TabIndex = 1;
             lblCliente.Text = "Cliente";
-            lblCliente.Click += BtnGuardar_Click;
+            lblCliente.Click += BtnSiguiente_Click;
             // 
             // lblEvento
             // 
@@ -90,16 +90,16 @@
             CboCliente.Size = new Size(225, 28);
             CboCliente.TabIndex = 14;
             // 
-            // BtnGuardar
+            // BtnSiguiente
             // 
-            BtnGuardar.Location = new Point(309, 296);
-            BtnGuardar.Margin = new Padding(3, 4, 3, 4);
-            BtnGuardar.Name = "BtnGuardar";
-            BtnGuardar.Size = new Size(104, 37);
-            BtnGuardar.TabIndex = 15;
-            BtnGuardar.Text = "Guardar";
-            BtnGuardar.UseVisualStyleBackColor = true;
-            BtnGuardar.Click += BtnGuardar_Click;
+            BtnSiguiente.Location = new Point(309, 296);
+            BtnSiguiente.Margin = new Padding(3, 4, 3, 4);
+            BtnSiguiente.Name = "BtnSiguiente";
+            BtnSiguiente.Size = new Size(104, 37);
+            BtnSiguiente.TabIndex = 15;
+            BtnSiguiente.Text = "Guardar";
+            BtnSiguiente.UseVisualStyleBackColor = true;
+            BtnSiguiente.Click += BtnSiguiente_Click;
             // 
             // BtnCancelar
             // 
@@ -132,7 +132,7 @@
             ClientSize = new Size(511, 364);
             Controls.Add(lblIdEvento);
             Controls.Add(BtnCancelar);
-            Controls.Add(BtnGuardar);
+            Controls.Add(BtnSiguiente);
             Controls.Add(CboCliente);
             Controls.Add(txtObservaciones);
             Controls.Add(lblObservaciones);
@@ -155,7 +155,7 @@
         private TextBox txtTelefono;
         private TextBox txtObservaciones;
         private ComboBox CboCliente;
-        private Button BtnGuardar;
+        private Button BtnSiguiente;
         private Button BtnCancelar;
         private Label lblIdEvento;
     }

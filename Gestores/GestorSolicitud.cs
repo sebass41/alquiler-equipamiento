@@ -16,9 +16,9 @@ namespace Gestores
             solicitud.Estado = EstadoSolicitud.PENDIENTE;
             return solicitudDb.AgregarSolicitud(solicitud);
         }
-        public int AgregarEquipamientoASolicitud(int idSolicitud, int idEquipamiento, int cantidad)
+        public int AgregarEquipamientoASolicitud(DetalleSolicitud detalle)
         {
-            return solicitudDb.AgregarEquipamientoASolicitud(idSolicitud, idEquipamiento, cantidad);
+            return solicitudDb.AgregarEquipamientoASolicitud(detalle);
         }
     }
 }

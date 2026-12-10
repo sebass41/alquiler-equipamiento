@@ -6,6 +6,6 @@ namespace Persistencia.Interfaces
     {
         public List<Solicitud> ObtenerSolicitudes();
         public int AgregarSolicitud(Solicitud solicitud);
-        public int AgregarEquipamientoASolicitud(int idSolicitud, int idEquipamiento, int cantidad);
+        public int AgregarEquipamientoASolicitud(DetalleSolicitud detalle);
     }
 }

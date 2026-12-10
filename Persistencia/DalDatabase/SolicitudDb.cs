@@ -20,7 +20,8 @@ namespace Persistencia.DalDatabase
             {
                 connection.Open();
                 string query = "INSERT INTO SOLICITUD (Id_cliente, Id_evento, Fecha, Estado, Detalle) " +
-                               "VALUES (@id_cliente, @id_evento, @fecha_solicitud, @estado, @detalle)";
+                               "VALUES (@id_cliente, @id_evento, @fecha_solicitud, @estado, @detalle) "+
+                                "SELECT SCOPE_IDENTITY();";
                 SqlCommand command = new SqlCommand(query, connection);
 
                 command.Parameters.AddWithValue("@id_cliente", solicitud.IdCliente);
@@ -28,8 +29,9 @@ namespace Persistencia.DalDatabase
                 command.Parameters.AddWithValue("@fecha_solicitud", solicitud.FechaSolicitud);
                 command.Parameters.AddWithValue("@estado", solicitud.Estado.ToString());
                 command.Parameters.AddWithValue("@detalle", solicitud.Observaciones ?? (object)DBNull.Value);
-                int rowsAffected = command.ExecuteNonQuery();
-                return rowsAffected;
+                
+                int solicitudId = Convert.ToInt32(command.ExecuteScalar());
+                return solicitudId;
 
             }
             catch (Exception ex)
@@ -44,7 +46,7 @@ namespace Persistencia.DalDatabase
             }
         }
 
-        public int AgregarEquipamientoASolicitud(int idSolicitud, int idEquipamiento, int cantidad)
+        public int AgregarEquipamientoASolicitud(DetalleSolicitud detalle)
         {
             SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
             try
@@ -53,9 +55,9 @@ namespace Persistencia.DalDatabase
                 string query = "INSERT INTO SOLICITUD_EQUIPAMIENTO (Id_solicitud, Id_equipamiento, Cantidad) " +
                                "VALUES (@id_solicitud, @id_equipamiento, @cantidad)";
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@id_solicitud", idSolicitud);
-                command.Parameters.AddWithValue("@id_equipamiento", idEquipamiento);
-                command.Parameters.AddWithValue("@cantidad", cantidad);
+                command.Parameters.AddWithValue("@id_solicitud", detalle.IdSolicitud);
+                command.Parameters.AddWithValue("@id_equipamiento", (int)detalle.TipoEquipamiento);
+                command.Parameters.AddWithValue("@cantidad", detalle.Cantidad);
 
                 int rowsAffected = command.ExecuteNonQuery();
                 return rowsAffected;

@@ -1,6 +1,7 @@
 ﻿using Gestores;
 using Entidades;
 using Entidades.Enums;
+using Guid.Solicitud;
 
 namespace Guid.Solicitudes
 {
@@ -15,13 +16,13 @@ namespace Guid.Solicitudes
             lblIdEvento.Text = _idEvento.ToString();
             CargarClientes();
         }
-        private void BtnGuardar_Click(object sender, EventArgs e)
+        private void BtnSiguiente_Click(object sender, EventArgs e)
         {
 
             int idCliente = (int)CboCliente.SelectedValue;
             string observaciones = txtObservaciones.Text;
 
-            Solicitud solicitud = new Solicitud(
+            Entidades.Solicitud solicitud = new (
                 idCliente,
                 _idEvento,
                 observaciones
@@ -29,9 +30,20 @@ namespace Guid.Solicitudes
             try
             {
                 GestorSolicitud gestor = new();
-                gestor.AgregarSolicitud(solicitud);
-                this.DialogResult = DialogResult.OK;
-                this.Close();
+                int idSolicitud = gestor.AgregarSolicitud(solicitud);
+
+                FrmRegistrarDetalle frmDetalle = new FrmRegistrarDetalle(idSolicitud);
+                frmDetalle.ShowDialog();
+
+                if(frmDetalle.DialogResult == DialogResult.OK)
+                {
+                    this.DialogResult = DialogResult.OK;
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Error al registrar la solicitud.");
+                }
             }
             catch (Exception ex)
             {
@@ -54,5 +66,7 @@ namespace Guid.Solicitudes
             CboCliente.DisplayMember = "Nombre";
             CboCliente.ValueMember = "Id";
         }
+
+        
     }
 }
