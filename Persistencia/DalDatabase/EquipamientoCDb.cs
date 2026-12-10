@@ -89,15 +89,115 @@ namespace Persistencia.DalDatabase
         }
         public int AgregarEquipamiento(EquipamientoC equipamiento)
         {
-            throw new NotImplementedException();
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            SqlTransaction transaction = null;
+            try
+            {
+                connection.Open();
+                transaction = connection.BeginTransaction();
+
+                string query1 = "INSERT INTO EQUIPAMIENTO (Id_tipoEquipamiento, Id_proveedor, Estado) " +
+                                "VALUES (@tipo, @proveedor, @estado); ";
+                SqlCommand command1 = new SqlCommand(query1, connection, transaction);
+                command1.Parameters.AddWithValue("@tipo", (int)equipamiento.Tipo);
+                command1.Parameters.AddWithValue("@proveedor", equipamiento.Proveedor);
+                command1.Parameters.AddWithValue("@estado", equipamiento.Estado.ToString());
+
+                string query2 = "INSERT INTO EQUIPAMIENTO_C (Id_equipamiento_C, Stock) VALUES (@id, @stock)";
+                SqlCommand command2 = new SqlCommand(query2, connection, transaction);
+                command2.Parameters.AddWithValue("@id", equipamiento.Id);
+                command2.Parameters.AddWithValue("@stock", equipamiento.Stock);
+                command2.ExecuteNonQuery();
+
+                transaction.Commit();
+                return equipamiento.Id;
+            }
+            catch (Exception ex)
+            {
+                if (transaction != null) transaction.Rollback();
+                Console.WriteLine($"Error al agregar el equipamiento: {ex.Message}");
+                return 0;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
         }
         public bool ModificarEquipamiento(EquipamientoC equipamiento)
         {
-            throw new NotImplementedException();
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            SqlTransaction transaction = null;
+            try
+            {
+                connection.Open();
+                transaction = connection.BeginTransaction();
+
+                string query1 = "UPDATE EQUIPAMIENTO SET Id_tipoEquipamiento = @tipo, Id_proveedor = @proveedor, Estado = @estado " +
+                        "WHERE Id_equipamiento = @id";
+                SqlCommand command1 = new SqlCommand(query1, connection, transaction);
+                command1.Parameters.AddWithValue("@tipo", (int)equipamiento.Tipo);
+                command1.Parameters.AddWithValue("@proveedor", equipamiento.Proveedor);
+                command1.Parameters.AddWithValue("@estado", equipamiento.Estado.ToString());
+                command1.Parameters.AddWithValue("@id", equipamiento.Id);
+                command1.ExecuteNonQuery();
+                int filas1 = command1.ExecuteNonQuery();
+
+                string query2 = "INSERT INTO EQUIPAMIENTO_C (Id_equipamiento_C, Stock) VALUES (@id, @stock)";
+                SqlCommand command2 = new SqlCommand(query2, connection, transaction);
+                command2.Parameters.AddWithValue("@id", equipamiento.Id);
+                command2.Parameters.AddWithValue("@stock", equipamiento.Stock);
+                command2.ExecuteNonQuery();
+                int filas2 = command2.ExecuteNonQuery();
+
+                transaction.Commit();
+                return filas1 > 0 && filas2 > 0;
+            }
+            catch (Exception ex)
+            {
+                if (transaction != null) transaction.Rollback();
+                Console.WriteLine($"Error al modificar el equipamiento: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
         }
         public bool EliminarEquipamiento(int idEquipamiento)
         {
-            throw new NotImplementedException();
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            SqlTransaction transaction = null;
+            try
+            {
+                connection.Open();
+                transaction = connection.BeginTransaction();
+
+                string query1 = "DELETE FROM EQUIPAMIENTO_C WHERE Id_equipamiento_C = @id";
+                SqlCommand command1 = new SqlCommand(query1, connection, transaction);
+                command1.Parameters.AddWithValue("@id", idEquipamiento);
+                command1.ExecuteNonQuery();
+
+                string query2 = "DELETE FROM EQUIPAMIENTO WHERE Id_equipamiento = @id";
+                SqlCommand command2 = new SqlCommand(query2, connection, transaction);
+                command2.Parameters.AddWithValue("@id", idEquipamiento);
+                int filas = command2.ExecuteNonQuery();
+
+                transaction.Commit();
+                return filas > 0;
+            }
+            catch (Exception ex)
+            {
+                if (transaction != null) transaction.Rollback();
+                Console.WriteLine($"Error al eliminar el equipamiento: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
         }
 
     }
