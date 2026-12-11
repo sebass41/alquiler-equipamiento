@@ -40,20 +40,19 @@
             // 
             // BtnCancelar
             // 
-            BtnCancelar.Location = new Point(189, 232);
-            BtnCancelar.Margin = new Padding(3, 4, 3, 4);
+            BtnCancelar.Location = new Point(165, 174);
             BtnCancelar.Name = "BtnCancelar";
-            BtnCancelar.Size = new Size(104, 37);
+            BtnCancelar.Size = new Size(91, 28);
             BtnCancelar.TabIndex = 30;
             BtnCancelar.Text = "Cancelar";
             BtnCancelar.UseVisualStyleBackColor = true;
+            BtnCancelar.Click += BtnCancelar_Click;
             // 
             // BtnGuardar
             // 
-            BtnGuardar.Location = new Point(310, 232);
-            BtnGuardar.Margin = new Padding(3, 4, 3, 4);
+            BtnGuardar.Location = new Point(271, 174);
             BtnGuardar.Name = "BtnGuardar";
-            BtnGuardar.Size = new Size(104, 37);
+            BtnGuardar.Size = new Size(91, 28);
             BtnGuardar.TabIndex = 29;
             BtnGuardar.Text = "Guardar";
             BtnGuardar.UseVisualStyleBackColor = true;
@@ -61,60 +60,57 @@
             // BoxTipoEquipamiento
             // 
             BoxTipoEquipamiento.FormattingEnabled = true;
-            BoxTipoEquipamiento.Location = new Point(189, 49);
-            BoxTipoEquipamiento.Margin = new Padding(3, 4, 3, 4);
+            BoxTipoEquipamiento.Location = new Point(165, 37);
             BoxTipoEquipamiento.Name = "BoxTipoEquipamiento";
-            BoxTipoEquipamiento.Size = new Size(225, 28);
+            BoxTipoEquipamiento.Size = new Size(197, 23);
             BoxTipoEquipamiento.TabIndex = 28;
             // 
             // textProveedor
             // 
-            textProveedor.Location = new Point(189, 104);
-            textProveedor.Margin = new Padding(3, 4, 3, 4);
+            textProveedor.Location = new Point(165, 78);
             textProveedor.Name = "textProveedor";
-            textProveedor.Size = new Size(225, 27);
+            textProveedor.Size = new Size(197, 23);
             textProveedor.TabIndex = 23;
             // 
             // txtProveedor
             // 
             txtProveedor.AutoSize = true;
-            txtProveedor.Location = new Point(86, 115);
+            txtProveedor.Location = new Point(75, 86);
             txtProveedor.Name = "txtProveedor";
-            txtProveedor.Size = new Size(77, 20);
+            txtProveedor.Size = new Size(61, 15);
             txtProveedor.TabIndex = 18;
             txtProveedor.Text = "Proveedor";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(48, 53);
+            label2.Location = new Point(42, 40);
             label2.Name = "label2";
-            label2.Size = new Size(136, 20);
+            label2.Size = new Size(108, 15);
             label2.TabIndex = 17;
             label2.Text = "Tipo Equipamiento";
             // 
             // txtEstado
             // 
             txtEstado.AutoSize = true;
-            txtEstado.Location = new Point(86, 179);
+            txtEstado.Location = new Point(75, 134);
             txtEstado.Name = "txtEstado";
-            txtEstado.Size = new Size(54, 20);
+            txtEstado.Size = new Size(36, 15);
             txtEstado.TabIndex = 19;
-            txtEstado.Text = "Estado";
+            txtEstado.Text = "Stock";
             // 
             // textEstado
             // 
-            textEstado.Location = new Point(189, 168);
-            textEstado.Margin = new Padding(3, 4, 3, 4);
+            textEstado.Location = new Point(165, 126);
             textEstado.Name = "textEstado";
-            textEstado.Size = new Size(225, 27);
+            textEstado.Size = new Size(197, 23);
             textEstado.TabIndex = 24;
             // 
             // FrmIngresarEquipamientoC
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(464, 323);
+            ClientSize = new Size(406, 242);
             Controls.Add(BtnCancelar);
             Controls.Add(BtnGuardar);
             Controls.Add(BoxTipoEquipamiento);
@@ -123,7 +119,6 @@
             Controls.Add(txtEstado);
             Controls.Add(txtProveedor);
             Controls.Add(label2);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "FrmIngresarEquipamientoC";
             Text = "Ingresar Equipamiento";
             ResumeLayout(false);

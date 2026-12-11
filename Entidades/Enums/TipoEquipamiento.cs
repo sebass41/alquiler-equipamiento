@@ -12,11 +12,13 @@ namespace Entidades.Enums
         CONSOLA_DE_AUDIO,
         PANTALLA,
         LUZ_LED,
-        CABLE,
+        CABLES,
         EXTENSION,
         ADAPTADOR,
         SOPORTE,
         CAMARA,
-        ATRIL
+        ATRIL,
+        ALARGUES,
+        PILAS
     }
 }
