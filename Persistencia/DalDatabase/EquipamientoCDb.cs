@@ -244,7 +244,7 @@ namespace Persistencia.DalDatabase
                                 INNER JOIN EQUIPAMIENTO_C EC
                                     ON E.Id_equipamiento = EC.Id_equipamiento_C
                                 INNER JOIN SOLICITUD_EQUIPAMIENTO SE
-                                    ON E.Id_tipoEquipamiento = SE.Id_tipoEquipamiento
+                                    ON E.Id_tipoEquipamiento = SE.Id_Equipamiento
                                 WHERE SE.Id_solicitud = @IdSolicitud
                                 AND EC.Stock > 0;";
 
@@ -283,8 +283,7 @@ namespace Persistencia.DalDatabase
 
         public List<EquipamientoSolicitado> ObtenerEquipamientosSolicitados(int idSolicitud)
         {
-            SqlConnection connection =
-                new SqlConnection(Constantes.CONEXION_BD);
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
 
             try
             {
@@ -309,8 +308,7 @@ namespace Persistencia.DalDatabase
                                     ON SE.Id_equipamiento = TE.Id_tipoEquipamiento
                                 WHERE SE.Id_solicitud = @IdSolicitud;";
 
-                SqlCommand command =
-                    new SqlCommand(query, connection);
+                SqlCommand command =  new SqlCommand(query, connection);
 
                 command.Parameters.AddWithValue(
                     "@IdSolicitud",
