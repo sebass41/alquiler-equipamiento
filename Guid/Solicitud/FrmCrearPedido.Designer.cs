@@ -35,6 +35,8 @@
             lblVCliente = new Label();
             lblVEvento = new Label();
             DgvEquipSolicitados = new DataGridView();
+            colTipoEquipamientoSol = new DataGridViewTextBoxColumn();
+            colCantidadSolicitada = new DataGridViewTextBoxColumn();
             lblFecha = new Label();
             lblVFecha = new Label();
             lblEquipamientosSolicitados = new Label();
@@ -57,8 +59,6 @@
             lblEquipamientoC = new Label();
             lblEquipamientosI = new Label();
             BtnConfirmar = new Button();
-            colTipoEquipamientoSol = new DataGridViewTextBoxColumn();
-            colCantidadSolicitada = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)DgvEquipSolicitados).BeginInit();
             ((System.ComponentModel.ISupportInitialize)DgvEquipamientosI).BeginInit();
             ((System.ComponentModel.ISupportInitialize)DgvEquipamientosC).BeginInit();
@@ -146,6 +146,18 @@
             DgvEquipSolicitados.RowHeadersWidth = 51;
             DgvEquipSolicitados.Size = new Size(289, 307);
             DgvEquipSolicitados.TabIndex = 6;
+            // 
+            // colTipoEquipamientoSol
+            // 
+            colTipoEquipamientoSol.HeaderText = "Tipo Equipamiento";
+            colTipoEquipamientoSol.MinimumWidth = 6;
+            colTipoEquipamientoSol.Name = "colTipoEquipamientoSol";
+            // 
+            // colCantidadSolicitada
+            // 
+            colCantidadSolicitada.HeaderText = "Cant. Solicitado";
+            colCantidadSolicitada.MinimumWidth = 6;
+            colCantidadSolicitada.Name = "colCantidadSolicitada";
             // 
             // lblFecha
             // 
@@ -355,18 +367,7 @@
             BtnConfirmar.TabIndex = 21;
             BtnConfirmar.Text = "Confirmar Pedido";
             BtnConfirmar.UseVisualStyleBackColor = true;
-            // 
-            // colTipoEquipamientoSol
-            // 
-            colTipoEquipamientoSol.HeaderText = "Tipo Equipamiento";
-            colTipoEquipamientoSol.MinimumWidth = 6;
-            colTipoEquipamientoSol.Name = "colTipoEquipamientoSol";
-            // 
-            // colCantidadSolicitada
-            // 
-            colCantidadSolicitada.HeaderText = "Cant. Solicitado";
-            colCantidadSolicitada.MinimumWidth = 6;
-            colCantidadSolicitada.Name = "colCantidadSolicitada";
+            BtnConfirmar.Click += BtnConfirmar_Click;
             // 
             // FrmCrearPedido
             // 

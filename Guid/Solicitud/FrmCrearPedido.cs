@@ -1,5 +1,6 @@
 ﻿
 using Entidades;
+using Entidades.Enums;
 using Entidades.Vistas;
 using Gestores;
 
@@ -8,11 +9,18 @@ namespace Guid.Solicitud
     public partial class FrmCrearPedido : Form
     {
         private int _idSolicitud;
+        private List<MetodoEntrega> metodosEntrega = new List<MetodoEntrega>
+        {
+            MetodoEntrega.DOMICILIO,
+            MetodoEntrega.EVENTO,
+            MetodoEntrega.lOCAL
+        };
         public FrmCrearPedido(int idSolicitud)
         {
             InitializeComponent();
 
             _idSolicitud = idSolicitud;
+            CboMetodoEntrega.DataSource = metodosEntrega;
             CargarCabecera();
             CargarEquipamientosSolicitados();
             CargarEquipamientosColectivos();
@@ -90,5 +98,14 @@ namespace Guid.Solicitud
             }
         }
 
+        private void BtnConfirmar_Click(object sender, EventArgs e)
+        {
+            if (CboMetodoEntrega.SelectedItem is not MetodoEntrega entrega)
+                throw new ArgumentException("Debe seleccionar un método de entrega");
+
+            DateTime fechaInicio = DtpFechaInicio.Value;
+            DateTime fechaFin = DtpFechaFin.Value;
+
+        }
     }
 }
