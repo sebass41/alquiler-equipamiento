@@ -14,9 +14,7 @@ namespace Guid.Equipamientos
             TipoEquipamiento.CONSOLA_DE_AUDIO,
             TipoEquipamiento.PANTALLA,
             TipoEquipamiento.LUZ_LED,
-            TipoEquipamiento.SOPORTE,
             TipoEquipamiento.CAMARA,
-            TipoEquipamiento.ATRIL
         };
 
 

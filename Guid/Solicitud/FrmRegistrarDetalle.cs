@@ -17,7 +17,7 @@ namespace Guid.Solicitud
             TipoEquipamiento.CONSOLA_DE_AUDIO,
             TipoEquipamiento.PANTALLA,
             TipoEquipamiento.LUZ_LED,
-            TipoEquipamiento.CABLE,
+            TipoEquipamiento.CABLES,
             TipoEquipamiento.EXTENSION,
             TipoEquipamiento.ADAPTADOR,
             TipoEquipamiento.SOPORTE,

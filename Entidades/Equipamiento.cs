@@ -1,6 +1,6 @@
 ﻿using Entidades.Enums;
-namespace Entidades;
-
+namespace Entidades
+{
 	public class Equipamiento
 	{
 		public int Id { get; set; }
@@ -17,15 +17,29 @@ namespace Entidades;
             Proveedor = proveedor;
             Estado = estado;
         }
-    public bool IsValid()
+
+        public Equipamiento(int id, TipoEquipamiento tipo, int proveedor, EstadoEquipamiento estado)
+        {
+            Id = id;
+            Tipo = tipo;
+            Proveedor = proveedor;
+            Estado = estado;
+        }
+    
+        public bool IsValid()
         {
             if (Proveedor == 0)
-                throw new ArgumentException("El proveedor no puede estar vacío");
+                    throw new ArgumentException("El proveedor no puede estar vacío");
 
             return true;
         }
-        public string VerEstado()
-		{
-			return "";
-		}
+         public string VerEstado()
+         {
+	        return "";
+		 }
 	}
+
+
+
+}
+
