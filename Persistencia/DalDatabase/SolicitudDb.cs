@@ -1,5 +1,6 @@
 ﻿using Entidades;
 using Entidades.Enums;
+using Entidades.Vistas;
 using Microsoft.Data.SqlClient;
 using Persistencia.Interfaces;
 
@@ -7,9 +8,63 @@ namespace Persistencia.DalDatabase
 {
     public class SolicitudDb : ISolicitud
     {
-        public List<Solicitud> ObtenerSolicitudes()
+        public List<SolicitudLista> ObtenerSolicitudes()
         {
-            throw new NotImplementedException();
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+
+            try
+            {
+                connection.Open();
+
+                string query = @"SELECT
+                            s.Id_Solicitud,
+                            c.Nombre + ' ' + c.Apellido AS Cliente,
+                            e.Id_tipoEvento AS Evento,
+                            s.Fecha AS Fecha_solicitud,
+                            s.Estado,
+                            e.Fecha AS Fecha_evento,
+                            s.Detalle
+                        FROM Solicitud s
+                        INNER JOIN Cliente c
+                            ON s.Id_Cliente = c.Id_cliente
+                        INNER JOIN Evento e
+                            ON s.Id_evento = e.Id_evento;";
+
+                SqlCommand command = new SqlCommand(query, connection);
+                SqlDataReader reader = command.ExecuteReader();
+
+                List<SolicitudLista> solicitudes = new List<SolicitudLista>();
+
+                while (reader.Read())
+                {
+                    SolicitudLista solicitud = new SolicitudLista()
+                    {
+                        IdSolicitud = reader.GetInt32(0),
+                        Cliente = reader.GetString(1),
+                        TipoEvento = (TipoEvento)reader.GetInt32(2),
+                        FechaSolicitud = reader.GetDateTime(3),
+                        Estado = Enum.Parse<EstadoSolicitud>(reader.GetString(4)),
+                        FechaEvento = reader.GetDateTime(5),
+                        Observaciones = reader.IsDBNull(6)
+                                            ? ""
+                                            : reader.GetString(6)
+                    };
+
+                    solicitudes.Add(solicitud);
+                }
+
+                return solicitudes;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener las solicitudes: {ex.Message}");
+                return new List<SolicitudLista>();
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
         }
 
         public int AgregarSolicitud(Solicitud solicitud)

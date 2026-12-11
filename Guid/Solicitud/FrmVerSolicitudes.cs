@@ -1,15 +1,18 @@
 ﻿using Gestores;
 using Entidades;
+using Entidades.Vistas;
 
 namespace Guid.Solicitud
 {
     public partial class FrmVerSolicitudes : Form
     {
-        private GestorCliente _gestor = new GestorCliente();
+        private GestorSolicitud _gestor = new GestorSolicitud();
+        private List<SolicitudLista> _solicitudes = new();
         public FrmVerSolicitudes()
         {
             InitializeComponent();
-            CargarClientes();
+            _solicitudes = _gestor.ObtenerSolicitudes();
+            CargarSolicitudes();
         }
 
         private void btnAsign_Click(object sender, EventArgs e)
@@ -17,10 +20,10 @@ namespace Guid.Solicitud
 
         }
 
-        private void CargarClientes()
+        private void CargarSolicitudes()
         {
             dgvListaSolicitudes.DataSource = null;
-            dgvListaSolicitudes.DataSource = _gestor.ObtenerClientes();
+            dgvListaSolicitudes.DataSource = _gestor.ObtenerSolicitudes();
         }
 
         private void dgvListaClientes_SelectionChanged(object sender, EventArgs e)
@@ -49,5 +52,9 @@ namespace Guid.Solicitud
             }
         }
 
+        private void BtnAgregar_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -63,6 +63,16 @@ namespace Guid.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap aceptar_icon {
+            get {
+                object obj = ResourceManager.GetObject("aceptar_icon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap agregar_icon {
             get {
                 object obj = ResourceManager.GetObject("agregar_icon", resourceCulture);

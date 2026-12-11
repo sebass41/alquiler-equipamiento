@@ -36,11 +36,6 @@
             BtnBuscar = new Button();
             splitContainer1 = new SplitContainer();
             dgvListaSolicitudes = new DataGridView();
-            nombreDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            apellidoDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            emailDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            telefonoDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            tipoClienteDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             clienteBindingSource = new BindingSource(components);
             tareaBindingSource = new BindingSource(components);
             gbAccionesCliente.SuspendLayout();
@@ -64,6 +59,7 @@
             BtnAgregar.Size = new Size(50, 49);
             BtnAgregar.TabIndex = 1;
             BtnAgregar.UseVisualStyleBackColor = true;
+            BtnAgregar.Click += BtnAgregar_Click;
             // 
             // BtnDetalle
             // 
@@ -139,11 +135,8 @@
             dgvListaSolicitudes.AllowUserToAddRows = false;
             dgvListaSolicitudes.AllowUserToDeleteRows = false;
             dgvListaSolicitudes.AllowUserToResizeColumns = false;
-            dgvListaSolicitudes.AutoGenerateColumns = false;
             dgvListaSolicitudes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvListaSolicitudes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvListaSolicitudes.Columns.AddRange(new DataGridViewColumn[] { nombreDataGridViewTextBoxColumn, apellidoDataGridViewTextBoxColumn, emailDataGridViewTextBoxColumn, telefonoDataGridViewTextBoxColumn, tipoClienteDataGridViewTextBoxColumn });
-            dgvListaSolicitudes.DataSource = clienteBindingSource;
             dgvListaSolicitudes.Dock = DockStyle.Fill;
             dgvListaSolicitudes.Location = new Point(0, 0);
             dgvListaSolicitudes.Name = "dgvListaSolicitudes";
@@ -152,46 +145,6 @@
             dgvListaSolicitudes.Size = new Size(1086, 474);
             dgvListaSolicitudes.TabIndex = 0;
             dgvListaSolicitudes.SelectionChanged += dgvListaClientes_SelectionChanged;
-            // 
-            // nombreDataGridViewTextBoxColumn
-            // 
-            nombreDataGridViewTextBoxColumn.DataPropertyName = "Nombre";
-            nombreDataGridViewTextBoxColumn.HeaderText = "Nombre";
-            nombreDataGridViewTextBoxColumn.MinimumWidth = 6;
-            nombreDataGridViewTextBoxColumn.Name = "nombreDataGridViewTextBoxColumn";
-            nombreDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // apellidoDataGridViewTextBoxColumn
-            // 
-            apellidoDataGridViewTextBoxColumn.DataPropertyName = "Apellido";
-            apellidoDataGridViewTextBoxColumn.HeaderText = "Apellido";
-            apellidoDataGridViewTextBoxColumn.MinimumWidth = 6;
-            apellidoDataGridViewTextBoxColumn.Name = "apellidoDataGridViewTextBoxColumn";
-            apellidoDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // emailDataGridViewTextBoxColumn
-            // 
-            emailDataGridViewTextBoxColumn.DataPropertyName = "Email";
-            emailDataGridViewTextBoxColumn.HeaderText = "Email";
-            emailDataGridViewTextBoxColumn.MinimumWidth = 6;
-            emailDataGridViewTextBoxColumn.Name = "emailDataGridViewTextBoxColumn";
-            emailDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // telefonoDataGridViewTextBoxColumn
-            // 
-            telefonoDataGridViewTextBoxColumn.DataPropertyName = "Telefono";
-            telefonoDataGridViewTextBoxColumn.HeaderText = "Telefono";
-            telefonoDataGridViewTextBoxColumn.MinimumWidth = 6;
-            telefonoDataGridViewTextBoxColumn.Name = "telefonoDataGridViewTextBoxColumn";
-            telefonoDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tipoClienteDataGridViewTextBoxColumn
-            // 
-            tipoClienteDataGridViewTextBoxColumn.DataPropertyName = "TipoCliente";
-            tipoClienteDataGridViewTextBoxColumn.HeaderText = "Tipo de Cliente";
-            tipoClienteDataGridViewTextBoxColumn.MinimumWidth = 6;
-            tipoClienteDataGridViewTextBoxColumn.Name = "tipoClienteDataGridViewTextBoxColumn";
-            tipoClienteDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // clienteBindingSource
             // 
@@ -205,6 +158,7 @@
             Controls.Add(splitContainer1);
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmVerSolicitudes";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Solicitudes";
             gbAccionesCliente.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
@@ -228,10 +182,5 @@
         private DataGridView dgvListaSolicitudes;
         private BindingSource tareaBindingSource;
         private BindingSource clienteBindingSource;
-        private DataGridViewTextBoxColumn nombreDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn apellidoDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn emailDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn telefonoDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn tipoClienteDataGridViewTextBoxColumn;
     }
 }

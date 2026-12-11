@@ -1,6 +1,6 @@
 using Guid.Clientes;
 using Guid.Equipamientos;
-using Guid.Solicitudes;
+using Guid.Solicitud;
 using Guid.Evento;
 using Gestores;
 using Entidades;
@@ -29,7 +29,7 @@ namespace WinFormsApp1
 
         private void TsmiVerTodos_Click(object sender, EventArgs e)
         {
-            Guid.Clientes.FrmVerSolicitudes frmLista = new Guid.Clientes.FrmListaClientes();
+            Guid.Clientes.FrmListaClientes frmLista = new Guid.Clientes.FrmListaClientes();
             frmLista.MdiParent = this;
             frmLista.Show();
         }
@@ -67,6 +67,9 @@ namespace WinFormsApp1
 
         private void TsmiVerSolicitudes_Click(object sender, EventArgs e)
         {
+            FrmVerSolicitudes frmLista = new();
+            frmLista.MdiParent = this;
+            frmLista.Show();
 
         }
     }

@@ -1,5 +1,6 @@
 ﻿using Entidades;
 using Entidades.Enums;
+using Entidades.Vistas;
 using Persistencia.DalDatabase;
 
 namespace Gestores
@@ -19,6 +20,11 @@ namespace Gestores
         public int AgregarEquipamientoASolicitud(DetalleSolicitud detalle)
         {
             return solicitudDb.AgregarEquipamientoASolicitud(detalle);
+        }
+
+        public List<SolicitudLista> ObtenerSolicitudes()
+        {
+            return solicitudDb.ObtenerSolicitudes();
         }
     }
 }
