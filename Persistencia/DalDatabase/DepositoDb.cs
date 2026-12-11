@@ -43,6 +43,37 @@ namespace Persistencia.DalDatabase
         public Deposito ObtenerDeposito(int idDeposito)
         {
             SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+            try
+            {
+                connection.Open();
+                string query = "SELECT Id_deposito, Nombre, Telefono" +
+                                "FROM Deposito " +
+                                "WHERE Id_deposito = @Id_deposito";
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@Id_deposito", idDeposito);
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    Deposito deposito = new Deposito()
+                    {
+                        Id = reader.GetInt32(0),
+                        Nombre = reader.GetString(1),
+                        Telefono = reader.GetString(2)
+                    };
+                    return deposito;
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el deposito: {ex.Message}");
+                return null;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
         }
         public int AgregarDeposito(Deposito deposito)
         {

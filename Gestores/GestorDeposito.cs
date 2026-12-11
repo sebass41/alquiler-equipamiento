@@ -15,5 +15,17 @@ namespace Gestores
         {
             return _depositoPersistencia.ObtenerDepositos();
         }
+        public int AgregarDeposito(Deposito deposito)
+        {
+            if (deposito == null)
+            {
+                throw new ArgumentException("Debe indicar un deposito");
+            }
+            var depositos = _depositoPersistencia.ObtenerDepositos();
+            int ultimoId = depositos.Any() ? depositos.Max(d => d.Id) : 0;
+            deposito.Id = ultimoId + 1;
+
+            return _depositoPersistencia.AgregarDeposito(deposito);
+        }
     }
 }
