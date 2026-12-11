@@ -13,7 +13,7 @@ namespace Persistencia.DalDatabase
             {
                 List<Deposito> depositos = new List<Deposito>();
                 connection.Open();
-                string query = "SELECT Id_deposito, Nombre, Telefono " +
+                string query = "SELECT Id_deposito, Id_direccion, Descripcion " +
                                 "FROM Deposito";
                 SqlCommand command = new SqlCommand(query, connection);
                 SqlDataReader reader = command.ExecuteReader();
@@ -21,9 +21,9 @@ namespace Persistencia.DalDatabase
                 {
                     Deposito deposito = new Deposito()
                     {
-                        Id = reader.GetInt32(0),
-                        Nombre = reader.GetString(1),
-                        Telefono = reader.GetString(2)
+                        IdDeposito = reader.GetInt32(0),
+                        IdDireccion = reader.GetInt32(1),
+                        Descripcion = reader.GetString(2)
                     };
                     depositos.Add(deposito);
                 }
@@ -46,7 +46,7 @@ namespace Persistencia.DalDatabase
             try
             {
                 connection.Open();
-                string query = "SELECT Id_deposito, Nombre, Telefono" +
+                string query = "SELECT Id_deposito, Id_direccion, Descripcion" +
                                 "FROM Deposito " +
                                 "WHERE Id_deposito = @Id_deposito";
                 SqlCommand command = new SqlCommand(query, connection);
@@ -56,9 +56,9 @@ namespace Persistencia.DalDatabase
                 {
                     Deposito deposito = new Deposito()
                     {
-                        Id = reader.GetInt32(0),
-                        Nombre = reader.GetString(1),
-                        Telefono = reader.GetString(2)
+                        IdDeposito = reader.GetInt32(0),
+                        IdDireccion = reader.GetInt32(1),
+                        Descripcion = reader.GetString(2)
                     };
                     return deposito;
                 }
@@ -81,15 +81,15 @@ namespace Persistencia.DalDatabase
             try
             {
                 connection.Open();
-                string query = "INSERT INTO Deposito (Id_deposito, Nombre, Telefono) " +
-                    "VALUES (@Id_deposito, @Nombre, @Telefono)";
+                string query = "INSERT INTO Deposito (Id_deposito, Id_direccion, Descripcion) " +
+                    "VALUES (@Id_deposito, @Id_direccion, @Descripcion)";
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Id_deposito", deposito.Id);
-                command.Parameters.AddWithValue("@Nombre", deposito.Nombre);
-                command.Parameters.AddWithValue("@Telefono", deposito.Telefono ?? (object)DBNull.Value);
+                command.Parameters.AddWithValue("@Id_deposito", deposito.IdDeposito);
+                command.Parameters.AddWithValue("@Id_direccion", deposito.IdDireccion);
+                command.Parameters.AddWithValue("@Descripcion", deposito.Descripcion);
                 command.ExecuteNonQuery();
 
-                return deposito.Id;
+                return deposito.IdDeposito;
             }
             catch (Exception ex)
             {
@@ -108,16 +108,15 @@ namespace Persistencia.DalDatabase
             try
             {
                 connection.Open();
-                string query = "UPDATE Deposito SET Nombre = @Nombre, " +
-                                    "Telefono = @Telefono, " +
+                string query = "UPDATE Deposito SET Descripcion = @Descripcion " +
                                 "WHERE Id_deposito = @Id_deposito";
                 SqlCommand command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@Id_deposito", deposito.Id);
-                command.Parameters.AddWithValue("@Nombre", deposito.Nombre);
-                command.Parameters.AddWithValue("@Telefono", deposito.Telefono ?? (object)DBNull.Value);
+                command.Parameters.AddWithValue("@Id_deposito", deposito.IdDeposito);
+                command.Parameters.AddWithValue("@Nombre", deposito.IdDireccion);
+                command.Parameters.AddWithValue("@Telefono", deposito.Descripcion);
                 int filasAfectadas = command.ExecuteNonQuery();
 
-                return filasAfectadas > 0 ? deposito.Id : 0;
+                return filasAfectadas > 0 ? deposito.IdDeposito : 0;
             }
             catch (Exception ex)
             {

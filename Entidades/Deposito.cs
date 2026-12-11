@@ -3,8 +3,8 @@
 namespace Entidades { 
     public class Deposito
     {
-        public int Id { get; set; }
-        public string Nombre { get; set; }
-        public string Telefono { get; set; }
+        public int IdDeposito { get; set; }
+        public int IdDireccion { get; set; }
+        public string? Descripcion { get; set; }
     }
 }
