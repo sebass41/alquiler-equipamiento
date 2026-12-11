@@ -12,6 +12,7 @@ namespace Guid.Solicitud
         {
             InitializeComponent();
 
+            _idSolicitud = idSolicitud;
             CargarCabecera();
             CargarEquipamientosSolicitados();
             CargarEquipamientosColectivos();
@@ -25,7 +26,7 @@ namespace Guid.Solicitud
             CabeceraAceptarSolicitud cabecera =
                 gestor.ObtenerDatosCabecera(_idSolicitud);
 
-            lblVIdSolicitud.Text = cabecera.IdSolicitud.ToString();
+            lblVIdSolicitud.Text = _idSolicitud.ToString();
             lblVCliente.Text = cabecera.Cliente;
             lblVEvento.Text = cabecera.TipoEvento.ToString();
             lblVFecha.Text = cabecera.FechaEvento.ToShortDateString();

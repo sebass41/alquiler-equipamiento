@@ -170,7 +170,6 @@ namespace Persistencia.DalDatabase
                             S.Id_solicitud AS IdSolicitud,
                             CONCAT(C.Nombre, ' ', C.Apellido) AS Cliente,
                             TE.Id_tipoEvento AS IdTipoEvento,
-                            TE.Nombre AS NombreTipoEvento,
                             E.Fecha AS FechaEvento
                         FROM SOLICITUD S
                         INNER JOIN CLIENTE C

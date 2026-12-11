@@ -145,7 +145,7 @@ namespace Persistencia.DalDatabase
                          INNER JOIN EQUIPAMIENTO_I EI
                              ON E.Id_equipamiento = EI.Id_equipamiento_I
                          INNER JOIN SOLICITUD_EQUIPAMIENTO SE
-                             ON E.Id_tipoEquipamiento = SE.Id_tipoEquipamiento
+                             ON E.Id_tipoEquipamiento = SE.Id_Equipamiento
                          WHERE SE.Id_solicitud = @IdSolicitud
                          AND E.Estado = 'DISPONIBLE'";
 

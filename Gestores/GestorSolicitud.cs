@@ -14,6 +14,8 @@ namespace Gestores
         public GestorSolicitud()
         {
             _solicitudPersistencia = new SolicitudDb();
+            _equipamientoCPersistencia = new EquipamientoCDb();
+            _equipamientoIPersistencia = new EquipamientoIDb();
         }
         public int AgregarSolicitud(Solicitud solicitud)
         {

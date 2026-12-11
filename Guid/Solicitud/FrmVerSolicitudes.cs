@@ -51,7 +51,6 @@ namespace Guid.Solicitud
 
         private void BtnAceptar_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Solicitud aprobada correctamente.");
             FrmCrearPedido frmCrearPedido = new(_idSolicitud);
             DialogResult result = frmCrearPedido.ShowDialog();
             if (result == DialogResult.OK)
