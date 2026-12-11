@@ -32,13 +32,14 @@
             BtnAgregar = new Button();
             BtnDetalle = new Button();
             BtnEditar = new Button();
-            gbAccionesCliente = new GroupBox();
+            gbAccionesSolicitudes = new GroupBox();
+            BtnAceptar = new Button();
             BtnBuscar = new Button();
             splitContainer1 = new SplitContainer();
             dgvListaSolicitudes = new DataGridView();
             clienteBindingSource = new BindingSource(components);
             tareaBindingSource = new BindingSource(components);
-            gbAccionesCliente.SuspendLayout();
+            gbAccionesSolicitudes.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -54,7 +55,7 @@
             BtnAgregar.BackgroundImageLayout = ImageLayout.Stretch;
             BtnAgregar.Cursor = Cursors.Hand;
             BtnAgregar.FlatStyle = FlatStyle.Flat;
-            BtnAgregar.Location = new Point(686, 12);
+            BtnAgregar.Location = new Point(549, 12);
             BtnAgregar.Name = "BtnAgregar";
             BtnAgregar.Size = new Size(50, 49);
             BtnAgregar.TabIndex = 1;
@@ -67,7 +68,7 @@
             BtnDetalle.BackgroundImageLayout = ImageLayout.Stretch;
             BtnDetalle.Cursor = Cursors.Hand;
             BtnDetalle.FlatStyle = FlatStyle.Flat;
-            BtnDetalle.Location = new Point(45, 22);
+            BtnDetalle.Location = new Point(168, 22);
             BtnDetalle.Name = "BtnDetalle";
             BtnDetalle.Size = new Size(60, 49);
             BtnDetalle.TabIndex = 1;
@@ -79,23 +80,36 @@
             BtnEditar.BackgroundImageLayout = ImageLayout.Stretch;
             BtnEditar.Cursor = Cursors.Hand;
             BtnEditar.FlatStyle = FlatStyle.Flat;
-            BtnEditar.Location = new Point(139, 22);
+            BtnEditar.Location = new Point(253, 22);
             BtnEditar.Name = "BtnEditar";
             BtnEditar.Size = new Size(66, 49);
             BtnEditar.TabIndex = 1;
             BtnEditar.UseVisualStyleBackColor = true;
             // 
-            // gbAccionesCliente
+            // gbAccionesSolicitudes
             // 
-            gbAccionesCliente.Controls.Add(BtnDetalle);
-            gbAccionesCliente.Controls.Add(BtnEditar);
-            gbAccionesCliente.Enabled = false;
-            gbAccionesCliente.Location = new Point(850, 3);
-            gbAccionesCliente.Name = "gbAccionesCliente";
-            gbAccionesCliente.Size = new Size(233, 77);
-            gbAccionesCliente.TabIndex = 3;
-            gbAccionesCliente.TabStop = false;
-            gbAccionesCliente.Text = "Acciones sobre clientes";
+            gbAccionesSolicitudes.Controls.Add(BtnAceptar);
+            gbAccionesSolicitudes.Controls.Add(BtnDetalle);
+            gbAccionesSolicitudes.Controls.Add(BtnEditar);
+            gbAccionesSolicitudes.Enabled = false;
+            gbAccionesSolicitudes.Location = new Point(736, 3);
+            gbAccionesSolicitudes.Name = "gbAccionesSolicitudes";
+            gbAccionesSolicitudes.Size = new Size(347, 77);
+            gbAccionesSolicitudes.TabIndex = 3;
+            gbAccionesSolicitudes.TabStop = false;
+            gbAccionesSolicitudes.Text = "Acciones sobre solicitudes";
+            // 
+            // BtnAceptar
+            // 
+            BtnAceptar.BackColor = Color.Transparent;
+            BtnAceptar.BackgroundImage = Properties.Resources.aceptar_icon;
+            BtnAceptar.BackgroundImageLayout = ImageLayout.Stretch;
+            BtnAceptar.Location = new Point(84, 22);
+            BtnAceptar.Name = "BtnAceptar";
+            BtnAceptar.Size = new Size(54, 49);
+            BtnAceptar.TabIndex = 2;
+            BtnAceptar.UseVisualStyleBackColor = false;
+            BtnAceptar.Click += BtnAceptar_Click;
             // 
             // BtnBuscar
             // 
@@ -103,7 +117,7 @@
             BtnBuscar.BackgroundImageLayout = ImageLayout.Stretch;
             BtnBuscar.Cursor = Cursors.Hand;
             BtnBuscar.FlatStyle = FlatStyle.Flat;
-            BtnBuscar.Location = new Point(773, 12);
+            BtnBuscar.Location = new Point(627, 12);
             BtnBuscar.Name = "BtnBuscar";
             BtnBuscar.Size = new Size(47, 49);
             BtnBuscar.TabIndex = 2;
@@ -119,7 +133,7 @@
             // splitContainer1.Panel1
             // 
             splitContainer1.Panel1.BackColor = SystemColors.ActiveCaption;
-            splitContainer1.Panel1.Controls.Add(gbAccionesCliente);
+            splitContainer1.Panel1.Controls.Add(gbAccionesSolicitudes);
             splitContainer1.Panel1.Controls.Add(BtnBuscar);
             splitContainer1.Panel1.Controls.Add(BtnAgregar);
             // 
@@ -144,7 +158,7 @@
             dgvListaSolicitudes.RowHeadersWidth = 51;
             dgvListaSolicitudes.Size = new Size(1086, 474);
             dgvListaSolicitudes.TabIndex = 0;
-            dgvListaSolicitudes.SelectionChanged += dgvListaClientes_SelectionChanged;
+            dgvListaSolicitudes.SelectionChanged += dgvListaSolicitudes_SelectionChanged;
             // 
             // clienteBindingSource
             // 
@@ -160,7 +174,7 @@
             Name = "FrmVerSolicitudes";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Solicitudes";
-            gbAccionesCliente.ResumeLayout(false);
+            gbAccionesSolicitudes.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
@@ -176,11 +190,12 @@
         private Button BtnAgregar;
         private Button BtnDetalle;
         private Button BtnEditar;
-        private GroupBox gbAccionesCliente;
+        private GroupBox gbAccionesSolicitudes;
         private Button BtnBuscar;
         private SplitContainer splitContainer1;
         private DataGridView dgvListaSolicitudes;
         private BindingSource tareaBindingSource;
         private BindingSource clienteBindingSource;
+        private Button BtnAceptar;
     }
 }

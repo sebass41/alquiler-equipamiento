@@ -3,6 +3,7 @@ using Entidades.Enums;
 using Entidades.Vistas;
 using Microsoft.Data.SqlClient;
 using Persistencia.Interfaces;
+using System.Data;
 
 namespace Persistencia.DalDatabase
 {
@@ -123,5 +124,92 @@ namespace Persistencia.DalDatabase
                 return 0;
             }
         }
+
+        public bool CambiarEstado(int idSolicitud, EstadoSolicitud estado)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+
+            try
+            {
+                connection.Open();
+
+                string query = @"UPDATE Solicitud
+                         SET Estado = @Estado
+                         WHERE Id_Solicitud = @IdSolicitud";
+
+                SqlCommand command = new SqlCommand(query, connection);
+
+                command.Parameters.AddWithValue("@Estado", estado);
+                command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
+
+                int filasAfectadas = command.ExecuteNonQuery();
+
+                return filasAfectadas > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al aceptar la solicitud: {ex.Message}");
+                return false;
+            }
+            finally
+            {
+                if (connection.State == ConnectionState.Open)
+                    connection.Close();
+            }
+        }
+
+        public CabeceraAceptarSolicitud ObtenerDatosCabecera(int idSolicitud)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+
+            try
+            {
+                connection.Open();
+
+                string query = @"SELECT
+                            S.Id_solicitud AS IdSolicitud,
+                            CONCAT(C.Nombre, ' ', C.Apellido) AS Cliente,
+                            TE.Id_tipoEvento AS IdTipoEvento,
+                            TE.Nombre AS NombreTipoEvento,
+                            E.Fecha AS FechaEvento
+                        FROM SOLICITUD S
+                        INNER JOIN CLIENTE C
+                            ON S.Id_cliente = C.Id_cliente
+                        INNER JOIN EVENTO E
+                            ON S.Id_evento = E.Id_evento
+                        INNER JOIN TIPO_EVENTO TE
+                            ON E.Id_tipoEvento = TE.Id_tipoEvento
+                        WHERE S.Id_solicitud = @IdSolicitud";
+
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    return new CabeceraAceptarSolicitud()
+                    {
+                        IdSolicitud = reader.GetInt32(0),
+                        Cliente = reader.GetString(1),
+                        TipoEvento = (TipoEvento)reader.GetInt32(2),
+                        FechaEvento = reader.GetDateTime(3)
+                    };
+                }
+
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener la cabecera de la solicitud: {ex.Message}");
+                return null;
+            }
+            finally
+            {
+                if (connection.State == System.Data.ConnectionState.Open)
+                    connection.Close();
+            }
+        }
+
     }
 }

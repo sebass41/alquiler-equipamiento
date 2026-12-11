@@ -1,7 +1,9 @@
 ﻿using Entidades;
 using Entidades.Enums;
+using Entidades.Vistas;
 using Microsoft.Data.SqlClient;
 using Persistencia.Interfaces;
+using System.Data;
 using System.Reflection;
 
 namespace Persistencia.DalDatabase
@@ -128,6 +130,129 @@ namespace Persistencia.DalDatabase
             {
                 if (connection.State == System.Data.ConnectionState.Open)
                     connection.Close();
+            }
+        }
+        public List<EquipamientoIDisponible> ObtenerEquipamientosDisponibles(int idSolicitud)
+        {
+            SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
+
+            try
+            {
+                connection.Open();
+
+                string query = @"SELECT E.Id_equipamiento, E.Id_tipoEquipamiento
+                         FROM EQUIPAMIENTO E
+                         INNER JOIN EQUIPAMIENTO_I EI
+                             ON E.Id_equipamiento = EI.Id_equipamiento_I
+                         INNER JOIN SOLICITUD_EQUIPAMIENTO SE
+                             ON E.Id_tipoEquipamiento = SE.Id_tipoEquipamiento
+                         WHERE SE.Id_solicitud = @IdSolicitud
+                         AND E.Estado = 'DISPONIBLE'";
+
+                SqlCommand command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@IdSolicitud", idSolicitud);
+
+                SqlDataReader reader = command.ExecuteReader();
+
+                List<EquipamientoIDisponible> equipamientos = new();
+
+                while (reader.Read())
+                {
+                    EquipamientoIDisponible equipamiento = new EquipamientoIDisponible()
+                    {
+                        IdEquipamiento = reader.GetInt32(0),
+                        TipoEquipamiento = (TipoEquipamiento)reader.GetInt32(1)
+                    };
+
+                    equipamientos.Add(equipamiento);
+                }
+
+                return equipamientos;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener equipamientos disponibles: {ex.Message}");
+                return new List<EquipamientoIDisponible>();
+            }
+            finally
+            {
+                if (connection.State == ConnectionState.Open)
+                    connection.Close();
+            }
+        }
+
+        public List<EquipamientoSolicitado> ObtenerEquipamientosSolicitados(int idSolicitud)
+        {
+            SqlConnection connection =
+                new SqlConnection(Constantes.CONEXION_BD);
+
+            try
+            {
+                connection.Open();
+
+                string query = @"SELECT
+                            SE.Id_solicitud AS IdSolicitud,
+                            TE.Id_tipoEquipamiento AS IdTipoEquipamiento,
+                            TE.Nombre AS NombreTipoEquipamiento,
+                            SE.Cantidad AS CantidadSolicitada,
+                            (
+                                SELECT COUNT(*)
+                                FROM EQUIPAMIENTO_I EI
+                                INNER JOIN EQUIPAMIENTO E
+                                    ON EI.Id_equipamiento_I = E.Id_equipamiento
+                                WHERE E.Id_tipoEquipamiento = TE.Id_tipoEquipamiento
+                                  AND E.Estado = 'DISPONIBLE'
+                            ) AS CantidadDisponible
+                        FROM SOLICITUD_EQUIPAMIENTO SE
+                        INNER JOIN TIPO_EQUIPAMIENTO TE
+                            ON SE.Id_equipamiento = TE.Id_tipoEquipamiento
+                        WHERE SE.Id_solicitud = @IdSolicitud";
+
+                SqlCommand command =
+                    new SqlCommand(query, connection);
+
+                command.Parameters.AddWithValue(
+                    "@IdSolicitud",
+                    idSolicitud
+                );
+
+                SqlDataReader reader =
+                    command.ExecuteReader();
+
+                List<EquipamientoSolicitado> equipamientos =
+                    new List<EquipamientoSolicitado>();
+
+                while (reader.Read())
+                {
+                    EquipamientoSolicitado equipamiento =
+                        new EquipamientoSolicitado()
+                        {
+                            IdSolicitud = reader.GetInt32(0),
+                            TipoEquipamiento = (TipoEquipamiento)reader.GetInt32(1),
+                            CantidadSolicitada = reader.GetInt32(3),
+                            CantidadDisponible = reader.GetInt32(4)
+                        };
+
+                    equipamientos.Add(equipamiento);
+                }
+
+                return equipamientos;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    $"Error al obtener los equipamientos solicitados: {ex.Message}"
+                );
+
+                return new List<EquipamientoSolicitado>();
+            }
+            finally
+            {
+                if (connection.State ==
+                    System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
         }
 

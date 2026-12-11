@@ -6,7 +6,7 @@ namespace Gestores
 {
     public class GestorUsuario
     {
-        IUsuarioPersistencia? _usuarioPersistencia;
+        private readonly IUsuarioPersistencia? _usuarioPersistencia;
 
         public GestorUsuario()
         {

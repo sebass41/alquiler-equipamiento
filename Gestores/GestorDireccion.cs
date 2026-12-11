@@ -1,18 +1,19 @@
 ﻿using Entidades;
 using Persistencia.DalDatabase;
+using Persistencia.Interfaces;
 
 namespace Gestores
 {
     public class GestorDireccion
     {
-        private DireccionDb direccionDb;
+        private readonly IDireccionPersistencia _direccionPersistencia;
         public GestorDireccion()
         {
-            direccionDb = new DireccionDb();
+            _direccionPersistencia = new DireccionDb();
         }
         public int RegistrarDireccion(Direccion direccion)
         {
-            return direccionDb.RegistrarDireccion(direccion);
+            return _direccionPersistencia.RegistrarDireccion(direccion);
         }
     }
 }

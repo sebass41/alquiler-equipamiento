@@ -1,18 +1,19 @@
 ﻿using Entidades;
 using Persistencia.DalDatabase;
+using Persistencia.Interfaces;
 
 namespace Gestores
 {
     public class GestorProveedor
     {
-        private ProveedorDb _proveedorDb;
+        private readonly IProveedorPersistencia _proveedorPersistencia;
         public GestorProveedor()
         {
-            _proveedorDb = new ProveedorDb();
+            _proveedorPersistencia = new ProveedorDb();
         }
         public List<Proveedor> ObtenerProveedores()
         {
-            return _proveedorDb.ObtenerProveedores();
+            return _proveedorPersistencia.ObtenerProveedores();
         }
     }
 }

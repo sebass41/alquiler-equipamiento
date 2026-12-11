@@ -1,4 +1,5 @@
 ﻿using Entidades;
+using Entidades.Vistas;
 
 namespace Persistencia.Interfaces
 {
@@ -10,5 +11,9 @@ namespace Persistencia.Interfaces
         bool ModificarEquipamiento(EquipamientoI equipamiento);
         bool EliminarEquipamiento(int idEquipamiento);
         bool AgregarADesposito(int idEquipamiento, int idDeposito);
+        public List<EquipamientoIDisponible> ObtenerEquipamientosDisponibles(int idSolicitud);
+        public List<EquipamientoSolicitado> ObtenerEquipamientosSolicitados(int idSolicitud);
+
+
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Entidades;
 using Entidades.Enums;
+using Entidades.Vistas;
 using Persistencia.DalDatabase;
 using Persistencia.Interfaces;
 
@@ -38,5 +39,10 @@ namespace Gestores
         {
             return _persistenciaEquipamientosC.ObtenerEquipamiento(idEquipamientoC);
         }
+        public List<EquipamientoCDisponible> ObtenerEquipamientosDisponibles(int idSolicitud)
+        {
+            return _persistenciaEquipamientosC.ObtenerEquipamientosDisponibles(idSolicitud);
+        }
+
     }
 }

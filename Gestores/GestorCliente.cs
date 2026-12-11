@@ -5,7 +5,7 @@ namespace Gestores
 {
     public class GestorCliente
     {
-        IClientePersistencia? _persistenciaClientes;
+        private readonly IClientePersistencia? _persistenciaClientes;
 
         public GestorCliente()
         {

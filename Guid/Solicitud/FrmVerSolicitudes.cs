@@ -8,6 +8,8 @@ namespace Guid.Solicitud
     {
         private GestorSolicitud _gestor = new GestorSolicitud();
         private List<SolicitudLista> _solicitudes = new();
+        private int _idSolicitud;
+
         public FrmVerSolicitudes()
         {
             InitializeComponent();
@@ -26,21 +28,11 @@ namespace Guid.Solicitud
             dgvListaSolicitudes.DataSource = _gestor.ObtenerSolicitudes();
         }
 
-        private void dgvListaClientes_SelectionChanged(object sender, EventArgs e)
-        {
-            SeleccionCliente(dgvListaSolicitudes.SelectedRows.Count);
-            if (dgvListaSolicitudes.SelectedRows.Count > 0)
-            {
-                // Obtener datos de la fila seleccionada
-                var cliente = dgvListaSolicitudes.SelectedRows[0].DataBoundItem as Entidades.Cliente;
-            }
 
-        }
-
-        private void SeleccionCliente(int numeroClienteSelect)
+        private void SeleccionSolicitud(int numeroSolicitudSelect)
         {
-            gbAccionesCliente.Enabled = (numeroClienteSelect > 0);
-            if (numeroClienteSelect > 1)
+            gbAccionesSolicitudes.Enabled = (numeroSolicitudSelect > 0);
+            if (numeroSolicitudSelect > 1)
             {
                 BtnEditar.Enabled = false;
                 BtnDetalle.Enabled = false;
@@ -55,6 +47,28 @@ namespace Guid.Solicitud
         private void BtnAgregar_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void BtnAceptar_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Solicitud aprobada correctamente.");
+            FrmCrearPedido frmCrearPedido = new(_idSolicitud);
+            DialogResult result = frmCrearPedido.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                MessageBox.Show($"El pedido fue agregado satisfactoriamente.");
+            }
+        }
+
+        private void dgvListaSolicitudes_SelectionChanged(object sender, EventArgs e)
+        {
+            SeleccionSolicitud(dgvListaSolicitudes.SelectedRows.Count);
+            if (dgvListaSolicitudes.SelectedRows.Count > 0)
+            {
+                _idSolicitud = Convert.ToInt32(
+                    dgvListaSolicitudes.SelectedRows[0].Cells[0].Value
+                );
+            }
         }
     }
 }

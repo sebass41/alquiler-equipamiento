@@ -1,18 +1,19 @@
 ﻿using Entidades;
 using Persistencia.DalDatabase;
+using Persistencia.Interfaces;
 
 namespace Gestores
 {
     public class GestorModelo
     {
-        private ModeloDb _modeloDb;
+        private readonly IModeloPersistencia _modeloPersistencia;
         public GestorModelo()
         {
-            _modeloDb = new ModeloDb();
+            _modeloPersistencia = new ModeloDb();
         }
         public List<Modelo> ObtenerModelos()
         {
-            return _modeloDb.ObtenerModelos();
+            return _modeloPersistencia.ObtenerModelos();
         }   
     }
 }

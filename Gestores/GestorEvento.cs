@@ -1,11 +1,12 @@
 ﻿using Entidades;
 using Entidades.Enums;
 using Persistencia.DalDatabase;
+using Persistencia.Interfaces;
 namespace Gestores
 {
     public class GestorEvento
     {
-        private EventoDb _eventoPersistencia;
+        private readonly IEventoPersistencia _eventoPersistencia;
         public GestorEvento()
         {
             _eventoPersistencia = new EventoDb();
