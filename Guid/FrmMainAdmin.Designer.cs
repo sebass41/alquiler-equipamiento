@@ -40,8 +40,9 @@
             TsmiAgregarEquipamientoC = new ToolStripMenuItem();
             verTodosToolStripMenuItem = new ToolStripMenuItem();
             solicitudesToolStripMenuItem = new ToolStripMenuItem();
-            eventosToolStripMenuItem = new ToolStripMenuItem();
             TsmiNuevaSolicitud = new ToolStripMenuItem();
+            eventosToolStripMenuItem = new ToolStripMenuItem();
+            TsmiVerSolicitudes = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -68,7 +69,7 @@
             // 
             TsmiAgregarCliente.Image = Guid.Properties.Resources.agregar_icon;
             TsmiAgregarCliente.Name = "TsmiAgregarCliente";
-            TsmiAgregarCliente.Size = new Size(224, 26);
+            TsmiAgregarCliente.Size = new Size(157, 26);
             TsmiAgregarCliente.Text = "Nuevo";
             TsmiAgregarCliente.Click += TsmiAgregarCliente_Click;
             // 
@@ -76,7 +77,7 @@
             // 
             TsmiVerTodos.Image = Guid.Properties.Resources.view_icon;
             TsmiVerTodos.Name = "TsmiVerTodos";
-            TsmiVerTodos.Size = new Size(224, 26);
+            TsmiVerTodos.Size = new Size(157, 26);
             TsmiVerTodos.Text = "Ver Todos";
             TsmiVerTodos.Click += TsmiVerTodos_Click;
             // 
@@ -93,20 +94,20 @@
             nuevoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiAgregarEquipamientoI, TsmiAgregarEquipamientoC });
             nuevoToolStripMenuItem.Image = Guid.Properties.Resources.agregar_icon;
             nuevoToolStripMenuItem.Name = "nuevoToolStripMenuItem";
-            nuevoToolStripMenuItem.Size = new Size(224, 26);
+            nuevoToolStripMenuItem.Size = new Size(157, 26);
             nuevoToolStripMenuItem.Text = "Nuevo";
             // 
             // TsmiAgregarEquipamientoI
             // 
             TsmiAgregarEquipamientoI.Name = "TsmiAgregarEquipamientoI";
-            TsmiAgregarEquipamientoI.Size = new Size(224, 26);
+            TsmiAgregarEquipamientoI.Size = new Size(157, 26);
             TsmiAgregarEquipamientoI.Text = "Individual";
             TsmiAgregarEquipamientoI.Click += TsmiAgregarEquipamientoI_Click;
             // 
             // TsmiAgregarEquipamientoC
             // 
             TsmiAgregarEquipamientoC.Name = "TsmiAgregarEquipamientoC";
-            TsmiAgregarEquipamientoC.Size = new Size(224, 26);
+            TsmiAgregarEquipamientoC.Size = new Size(157, 26);
             TsmiAgregarEquipamientoC.Text = "Cantidad";
             TsmiAgregarEquipamientoC.Click += TsmiAgregarEquipamientoC_Click;
             // 
@@ -114,15 +115,24 @@
             // 
             verTodosToolStripMenuItem.Image = Guid.Properties.Resources.view_icon;
             verTodosToolStripMenuItem.Name = "verTodosToolStripMenuItem";
-            verTodosToolStripMenuItem.Size = new Size(224, 26);
+            verTodosToolStripMenuItem.Size = new Size(157, 26);
             verTodosToolStripMenuItem.Text = "Ver Todos";
             // 
             // solicitudesToolStripMenuItem
             // 
-            solicitudesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiNuevaSolicitud });
+            solicitudesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { TsmiNuevaSolicitud, TsmiVerSolicitudes });
+            solicitudesToolStripMenuItem.Image = Guid.Properties.Resources.solicitud_icon;
             solicitudesToolStripMenuItem.Name = "solicitudesToolStripMenuItem";
-            solicitudesToolStripMenuItem.Size = new Size(95, 24);
+            solicitudesToolStripMenuItem.Size = new Size(115, 24);
             solicitudesToolStripMenuItem.Text = "Solicitudes";
+            // 
+            // TsmiNuevaSolicitud
+            // 
+            TsmiNuevaSolicitud.Image = Guid.Properties.Resources.agregar_icon;
+            TsmiNuevaSolicitud.Name = "TsmiNuevaSolicitud";
+            TsmiNuevaSolicitud.Size = new Size(224, 26);
+            TsmiNuevaSolicitud.Text = "Nueva Solicitud";
+            TsmiNuevaSolicitud.Click += TsmiNuevaSolicitud_Click;
             // 
             // eventosToolStripMenuItem
             // 
@@ -130,12 +140,13 @@
             eventosToolStripMenuItem.Size = new Size(74, 24);
             eventosToolStripMenuItem.Text = "Eventos";
             // 
-            // TsmiNuevaSolicitud
+            // TsmiVerSolicitudes
             // 
-            TsmiNuevaSolicitud.Name = "TsmiNuevaSolicitud";
-            TsmiNuevaSolicitud.Size = new Size(224, 26);
-            TsmiNuevaSolicitud.Text = "Nueva Solicitud";
-            TsmiNuevaSolicitud.Click += TsmiNuevaSolicitud_Click;
+            TsmiVerSolicitudes.Image = Guid.Properties.Resources.view_icon;
+            TsmiVerSolicitudes.Name = "TsmiVerSolicitudes";
+            TsmiVerSolicitudes.Size = new Size(224, 26);
+            TsmiVerSolicitudes.Text = "Ver ";
+            TsmiVerSolicitudes.Click += TsmiVerSolicitudes_Click;
             // 
             // FrmMainAdmin
             // 
@@ -170,5 +181,6 @@
         private ToolStripMenuItem TsmiAgregarEquipamientoC;
         private ToolStripMenuItem verTodosToolStripMenuItem;
         private ToolStripMenuItem TsmiNuevaSolicitud;
+        private ToolStripMenuItem TsmiVerSolicitudes;
     }
 }

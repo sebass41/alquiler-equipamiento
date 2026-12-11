@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             lblTipoEvento = new Label();
             lblCiudad = new Label();
             lblCalle = new Label();
@@ -44,6 +45,8 @@
             lblHoraFin = new Label();
             DtpHoraInicio = new DateTimePicker();
             DtpHoraFin = new DateTimePicker();
+            errorProvider1 = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // lblTipoEvento
@@ -203,6 +206,10 @@
             DtpHoraFin.Size = new Size(89, 27);
             DtpHoraFin.TabIndex = 22;
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // FrmRegistrarEvento
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -229,7 +236,8 @@
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmRegistrarEvento";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Ingresar Cliente";
+            Text = "Agregar Evento";
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -251,5 +259,6 @@
         private Label lblHoraFin;
         private DateTimePicker DtpHoraInicio;
         private DateTimePicker DtpHoraFin;
+        private ErrorProvider errorProvider1;
     }
 }

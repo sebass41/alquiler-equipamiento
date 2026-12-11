@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace Guid.Clientes
 {
-    public partial class FrmDetalleCliente : Form
+    public partial class FrmVerSolicitudes : Form
     {
-        public FrmDetalleCliente()
+        public FrmVerSolicitudes()
         {
             InitializeComponent();
         }

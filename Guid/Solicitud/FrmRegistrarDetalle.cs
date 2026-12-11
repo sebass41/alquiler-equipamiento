@@ -92,5 +92,20 @@ namespace Guid.Solicitud
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            if (DgvDetalleSolicitud.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Selecciona un equipamiento.");
+                return;
+            }
+
+            int indice = DgvDetalleSolicitud.SelectedRows[0].Index;
+
+            _detalles.RemoveAt(indice);
+
+            ActualizarGrilla();
+        }
     }
 }

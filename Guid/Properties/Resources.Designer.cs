@@ -113,6 +113,16 @@ namespace Guid.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap eliminar_icon {
+            get {
+                object obj = ResourceManager.GetObject("eliminar_icon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap fondo_login {
             get {
                 object obj = ResourceManager.GetObject("fondo_login", resourceCulture);
@@ -156,6 +166,16 @@ namespace Guid.Properties {
         internal static System.Drawing.Bitmap proyeccion_icon {
             get {
                 object obj = ResourceManager.GetObject("proyeccion_icon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap solicitud_icon {
+            get {
+                object obj = ResourceManager.GetObject("solicitud_icon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -29,6 +29,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Solicitud\FrmVerSolicitudes.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Solicitud\FrmRegistrarSolicitud.cs">
       <SubType>Form</SubType>
     </Compile>

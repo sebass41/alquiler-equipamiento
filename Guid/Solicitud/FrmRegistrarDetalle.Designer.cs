@@ -29,27 +29,41 @@
         private void InitializeComponent()
         {
             DgvDetalleSolicitud = new DataGridView();
+            colTipoEquipamiento = new DataGridViewTextBoxColumn();
+            colCantidad = new DataGridViewTextBoxColumn();
             lblEquipamiento = new Label();
             CboEquipamiento = new ComboBox();
             lblCantidad = new Label();
             NudCantidad = new NumericUpDown();
             BtnAgregar = new Button();
             btnFinalizar = new Button();
-            colTipoEquipamiento = new DataGridViewTextBoxColumn();
-            colCantidad = new DataGridViewTextBoxColumn();
+            BtnEliminar = new Button();
             ((System.ComponentModel.ISupportInitialize)DgvDetalleSolicitud).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NudCantidad).BeginInit();
             SuspendLayout();
             // 
             // DgvDetalleSolicitud
             // 
+            DgvDetalleSolicitud.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             DgvDetalleSolicitud.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             DgvDetalleSolicitud.Columns.AddRange(new DataGridViewColumn[] { colTipoEquipamiento, colCantidad });
             DgvDetalleSolicitud.Location = new Point(56, 236);
             DgvDetalleSolicitud.Name = "DgvDetalleSolicitud";
             DgvDetalleSolicitud.RowHeadersWidth = 51;
-            DgvDetalleSolicitud.Size = new Size(416, 222);
+            DgvDetalleSolicitud.Size = new Size(427, 222);
             DgvDetalleSolicitud.TabIndex = 0;
+            // 
+            // colTipoEquipamiento
+            // 
+            colTipoEquipamiento.HeaderText = "TipoEquipamiento";
+            colTipoEquipamiento.MinimumWidth = 6;
+            colTipoEquipamiento.Name = "colTipoEquipamiento";
+            // 
+            // colCantidad
+            // 
+            colCantidad.HeaderText = "Cantidad";
+            colCantidad.MinimumWidth = 6;
+            colCantidad.Name = "colCantidad";
             // 
             // lblEquipamiento
             // 
@@ -84,18 +98,21 @@
             // NudCantidad
             // 
             NudCantidad.Location = new Point(244, 105);
+            NudCantidad.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             NudCantidad.Name = "NudCantidad";
             NudCantidad.Size = new Size(165, 27);
             NudCantidad.TabIndex = 4;
             // 
             // BtnAgregar
             // 
-            BtnAgregar.Location = new Point(222, 175);
+            BtnAgregar.BackColor = Color.Transparent;
+            BtnAgregar.BackgroundImage = Properties.Resources.agregar_icon;
+            BtnAgregar.BackgroundImageLayout = ImageLayout.Stretch;
+            BtnAgregar.Location = new Point(309, 171);
             BtnAgregar.Name = "BtnAgregar";
-            BtnAgregar.Size = new Size(94, 29);
+            BtnAgregar.Size = new Size(61, 47);
             BtnAgregar.TabIndex = 5;
-            BtnAgregar.Text = "Agregar";
-            BtnAgregar.UseVisualStyleBackColor = true;
+            BtnAgregar.UseVisualStyleBackColor = false;
             BtnAgregar.Click += BtnAgregar_Click;
             // 
             // btnFinalizar
@@ -108,19 +125,17 @@
             btnFinalizar.UseVisualStyleBackColor = true;
             btnFinalizar.Click += btnFinalizar_Click;
             // 
-            // colTipoEquipamiento
+            // BtnEliminar
             // 
-            colTipoEquipamiento.HeaderText = "TipoEquipamiento";
-            colTipoEquipamiento.MinimumWidth = 6;
-            colTipoEquipamiento.Name = "colTipoEquipamiento";
-            colTipoEquipamiento.Width = 125;
-            // 
-            // colCantidad
-            // 
-            colCantidad.HeaderText = "Cantidad";
-            colCantidad.MinimumWidth = 6;
-            colCantidad.Name = "colCantidad";
-            colCantidad.Width = 125;
+            BtnEliminar.BackColor = Color.Transparent;
+            BtnEliminar.BackgroundImage = Properties.Resources.eliminar_icon;
+            BtnEliminar.BackgroundImageLayout = ImageLayout.Stretch;
+            BtnEliminar.Location = new Point(162, 171);
+            BtnEliminar.Name = "BtnEliminar";
+            BtnEliminar.Size = new Size(61, 44);
+            BtnEliminar.TabIndex = 7;
+            BtnEliminar.UseVisualStyleBackColor = false;
+            BtnEliminar.Click += BtnEliminar_Click;
             // 
             // FrmRegistrarDetalle
             // 
@@ -129,6 +144,7 @@
             BackgroundImage = Properties.Resources.fondo_registros;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(543, 535);
+            Controls.Add(BtnEliminar);
             Controls.Add(btnFinalizar);
             Controls.Add(BtnAgregar);
             Controls.Add(NudCantidad);
@@ -137,6 +153,7 @@
             Controls.Add(lblEquipamiento);
             Controls.Add(DgvDetalleSolicitud);
             Name = "FrmRegistrarDetalle";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Detalle de la Solicitud";
             ((System.ComponentModel.ISupportInitialize)DgvDetalleSolicitud).EndInit();
             ((System.ComponentModel.ISupportInitialize)NudCantidad).EndInit();
@@ -155,5 +172,6 @@
         private Button btnFinalizar;
         private DataGridViewTextBoxColumn colTipoEquipamiento;
         private DataGridViewTextBoxColumn colCantidad;
+        private Button BtnEliminar;
     }
 }

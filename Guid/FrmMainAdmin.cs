@@ -29,7 +29,7 @@ namespace WinFormsApp1
 
         private void TsmiVerTodos_Click(object sender, EventArgs e)
         {
-            Guid.Clientes.FrmListaClientes frmLista = new Guid.Clientes.FrmListaClientes();
+            Guid.Clientes.FrmVerSolicitudes frmLista = new Guid.Clientes.FrmListaClientes();
             frmLista.MdiParent = this;
             frmLista.Show();
         }
@@ -63,6 +63,11 @@ namespace WinFormsApp1
             {
                 MessageBox.Show($"El evento fue agregado satisfactoriamente.");
             }
+        }
+
+        private void TsmiVerSolicitudes_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

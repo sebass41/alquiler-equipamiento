@@ -3,10 +3,10 @@ using Entidades;
 
 namespace Guid.Clientes
 {
-    public partial class FrmListaClientes : Form
+    public partial class FrmVerSolicitudes : Form
     {
         private GestorCliente _gestor = new GestorCliente();
-        public FrmListaClientes()
+        public FrmVerSolicitudes()
         {
             InitializeComponent();
             CargarClientes();
