@@ -11,9 +11,18 @@ namespace Guid.Equipamientos
 {
     public partial class FrmIngresarEquipamientoC : Form
     {
+        private List<TipoEquipamiento> tiposEquipamiento = new List<TipoEquipamiento>
+        {
+            TipoEquipamiento.CABLES,
+            TipoEquipamiento.ALARGUES,
+            TipoEquipamiento.PILAS
+        };
+
         public FrmIngresarEquipamientoC()
         {
             InitializeComponent();
+            CargarProveedores();
+            CboTipoEquipamiento.DataSource = tiposEquipamiento;
         }
 
         private void BtnGuardar_Click(object sender, EventArgs e)
@@ -23,6 +32,11 @@ namespace Guid.Equipamientos
             string tipoEquipamiento = BoxTipoEquipamiento.Text;
             string proveedor = txtProveedor.Text;
             string estado = txtEstado.Text;
+        }
+
+        private void BtnCancelar_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
